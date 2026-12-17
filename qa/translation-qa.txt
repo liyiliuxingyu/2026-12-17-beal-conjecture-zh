@@ -1,0 +1,24 @@
+[OK] parts/ch01.tex
+    NOTE math order/splitting differs at 133: SRC='7464023M\\ge2^{65}p\\ge534P(T_1T_2T_3)=1M<2^{42}335x^i+y^j=z^k(ijk)1/i+1/j+1/k<1(333)1^i+2^3=3^2i\\ge7abc\\varepsilon=1/42\\rad\\operatorname{tow}_0(t)=t\\operatorname' TGT='7464023M\\ge2^{65}p\\ge534P(T_1T_2T_3)=1M<2^{42}335x^i+y^j=z^k1/i+1/j+1/k<1(ijk)(333)1^i+2^3=3^2i\\ge7\\varepsilon=1/42abc\\rad\\operatorname{tow}_0(t)=t\\operatorname'
+[OK] parts/ch02.tex
+    NOTE math token multiset differs (prose variables / splitting): missing={'\\mid': 1}, extra={'=': 1, 'S': 1, 'e': 1, 'T': 2, 'p': 1, '/': 1, '\\E': 2, 'd': 1, 'f': 1, 't': 2}
+    NOTE math order/splitting differs at 25: SRC='42^{12}=16^3ijkz^k<2^{57}z^k2^{80}2^{100}2^{113}1132^{100}2^{57}x^i+y^j=z^k<2^{57}xyzijk\\ge3N=2^{57}Sb^e<Nb\\ge1e\\ge4TNSu\\levu' TGT='42^{12}=16^3ijkz^k<2^{57}113z^k2^{80}2^{100}2^{113}2^{100}2^{57}xyzijk\\ge3x^i+y^j=z^k<2^{57}N=2^{57}Sb\\ge1e\\ge4b^e<NTSNSu\\lev'
+[OK] parts/ch03.tex
+    NOTE math order/splitting differs at 64: SRC='C-B/CBCA0\\infty1DBCXA-B/CH/6H/12D\\Z|A|\\le\\min(|B||C|)BCX\\E\\ZL_T=\\log|T|T=ABCUU^3=1U^3=-1-B/CABC\\ne001\\inftyrDtX01-1\\inftyDXDU\\mapsto\\zetaUU\\mapsto1/Ur=(U^3-1)/(' TGT='C-B/CBCA0\\infty1DBCXA-B/CH/6H/12D\\Z|A|\\le\\min(|B||C|)BCX\\E\\ZT=ABCL_T=\\log|T|UU^3=1U^3=-1-B/CABC\\ne001\\inftyDrXt01-1\\inftyDXDU\\mapsto\\zetaUU\\mapsto1/Ur=(U^3-1)/('
+[OK] parts/ch04a.tex
+    NOTE math order/splitting differs at 0: SRC='L_BL_CDL_AXTT|T|\\mathrmv(T)T=0P=P_Uv\\midp\\alpha\\beta[\\alpha]w_v=w\\logpw\\ge0S=h([\\alpha])S=S_jj=01vPz' TGT='DL_BL_CXL_ATT|T|T=0\\mathrmv(T)P=P_Uv\\midp\\alpha\\beta[\\alpha]w_v=w\\logpw\\ge0S=h([\\alpha])S=S_jj=01vPz'
+[OK] parts/ch04b.tex
+    NOTE math order/splitting differs at 50: SRC='\\Phicd\\logp(cd)=(3/21/2)w=1/2z=33/41/2Dp\\ge5u23upu21D1\\leu<\\min(25/p)22X1\\leu<4/pupu\\partials\\theta(Y_2)\\theta_1(Y_2)pu1\\leu<pq=p^kk\\ge1uqu2jx=wudR(qu' TGT='\\Phicd\\logp(cd)=(3/21/2)w=1/2z=33/41/2Dp\\ge5u23upuD1\\leu<\\min(25/p)21X1\\leu<4/p22puu\\partials\\theta(Y_2)\\theta_1(Y_2)pu1\\leu<pq=p^kk\\ge1uqu2jx=wudR(qu'
+[OK] parts/ch05.tex
+    NOTE math order/splitting differs at 1: SRC='H1/6D1/12XDBCG_0G_1XAGmp>3m\\gek\\overline{g_v}mD14191<1/617311>1/6XG(3)1/12k=34p>3Dc=k/2j=0Bj=1CXc=kXd' TGT='HD1/6X1/12DG_0G_1BCXGAmp>3m\\gek\\overline{g_v}mD14191<1/617311>1/6XG(3)1/12p>3k=34Dc=k/2Bj=0Cj=1Xc=kXd'
+[OK] parts/ch06a.tex
+    NOTE math order/splitting differs at 0: SRC='p\\ge5Pb_2/3v\\mid21-1\\epsilon\\omega^3=\\epsilon\\mathrmv(U^3-\\epsilon)=c>0\\mathrmv(U-\\omega)=ch\\ge0\\mat' TGT='Pp\\ge5b_2/3v\\mid21-1\\epsilon\\omega^3=\\epsilon\\mathrmv(U^3-\\epsilon)=c>0\\mathrmv(U-\\omega)=ch\\ge0\\mat'
+[OK] parts/ch06b.tex
+    NOTE math order/splitting differs at 33: SRC='v\\mid3\\delta_v=e(U)e\\mathrmv(3)=1n\\rhon/2\\partial\\log(U^3)=3\\partial\\logUU_0=UUU_0=1/UU_01\\mathrmv(U^3-\\epsilon)\\ge3/2\\epsilon=\\pm1U_' TGT='v\\mid3\\delta_v=e(U)e\\mathrmv(3)=1\\rhonn/2\\partial\\log(U^3)=3\\partial\\logUUU_0=UU_0=1/UU_01\\epsilon=\\pm1\\mathrmv(U^3-\\epsilon)\\ge3/2U_'
+[OK] parts/ch07.tex
+    NOTE math order/splitting differs at 46: SRC='4Xp>33p>3DXp>3G_4=G(4)=10729\\Delta=G_4-1/12>0AA=B+CX\\gamma_v=G_4\\mathrmv(A)G_4\\log|A|=G_4Hp>3k=4T_X>G_44\\mathrmv(BC)=31/6\\rho7/18bc11(2\\pm\\sqrt3)^' TGT='4Xp>33p>3DXp>3G_4=G(4)=10729\\Delta=G_4-1/12>0A=B+CAX\\gamma_v=G_4\\mathrmv(A)G_4\\log|A|=G_4Hp>3k=4T_X>G_44\\mathrmv(BC)=31/6\\rho7/18bc11173205<\\sqrt3'
+[OK] parts/ch08.tex
+    NOTE math order/splitting differs at 10: SRC='x\\ge2n\\ge1xnN_n(x)=y^qn>2yq>1q\\ge3N_n(x)3x\\ge2n\\ge12N_n(x)N_n(x)31=x^n-(x-1)N_n(x)x^n-1\\logxx^nn\\logxn\\ge16xn=' TGT='x\\ge2n\\ge1nxN_n(x)=y^qn>2yq>1q\\ge3N_n(x)3x\\ge2n\\ge12N_n(x)N_n(x)31=x^n-(x-1)N_n(x)x^n-1\\logxx^nn\\logxn\\ge16n=1'
+[OK] parts/ch09.tex
+    NOTE math order/splitting differs at 448: SRC='esv^2=u^3+\\sigmauv\\ne0\\sigma=1u=2v=\\pm39-8j\\midv_2(-8)=3j=3s^4+t^4s^4-t^4str>h>0abc(c+a)/2(c-a)/2(b/2)^2r^2h^2s^4+t^4=w^2stw>0wstd>1ww/d^2ss^2t^2rrh/2(t/2)^2r=u' TGT='esv^2=u^3+\\sigmauv\\ne0\\sigma=1u=2v=\\pm39-8j\\midv_2(-8)=3j=3sts^4+t^4s^4-t^4r>h>0abc(c+a)/2(c-a)/2(b/2)^2r^2h^2s^4+t^4=w^2stw>0wstd>1ww/d^2ss^2t^2rrh/2(t/2)^2r=u'
+TOTAL HARD PROBLEMS: 0

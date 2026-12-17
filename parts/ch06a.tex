@@ -1,0 +1,160 @@
+\chapter{素数二与三}\label{sec:small}
+
+在素数二与三处，即使某个已测项的阶为三，也使用阶为四的速率。这使我们在定理~\ref{thm:orders} 的乘积 \(P\) 中只需计入素数 \(p\ge5\)。为估计式~\eqref{eq:master} 在二处的损失，既使用高度缩减 \(b_2/3\)，也使用多个频率上的联合检验。在三处，所有单位立方根的约化都相同。在距旗标足够近处，通过对三次式重新缩放来分离这些根。
+
+\paragraph{二处的接触。}
+在任一覆盖上设 \(v\mid2\)。符号 \(1,-1\) 的约化相同，但对每个固定的符号 \(\epsilon\)，\(\omega^3=\epsilon\) 的三个根的约化互不相同。因此，若 \(\mathrm v(U^3-\epsilon)=c>0\)，则这些根中恰有一个满足 \(\mathrm v(U-\omega)=c\)。
+在此旗标对应的坐标卡中，对 \(h\ge0\) 有
+\begin{equation}\label{eq:twochart}
+ \mathrm v\bigl(\partial\log(U^3-\epsilon)\bigr)\ge-h
+ \quad\Longrightarrow\quad
+ \mathrm v(s)=c,\qquad \mathrm v(\partial s)\ge c-h .
+\end{equation}
+事实上，\(\mathrm v(\partial(U^3-\epsilon))\ge c-h\)，故由引理~\ref{lem:Fcoefficient} 及 \(3U^2\) 是单位，得 \(\mathrm v(\partial U)\ge\min(0,c-h)\)。为在 \(c-h\) 为正时保留完整的界，在转入坐标卡之前先分解三次式。由于这些根是非分歧的，\(U^3-\epsilon\) 的两个单位因子的对数系数的赋值至少为 \(-h\)。由乘积法则，\(\partial\log(U-\omega)\) 满足同样的界。
+
+由于 \(L(\omega)\) 与 \(\alpha\) 成比例，在旗标基下可写为
+\[
+ L(U)=\ell(U)\alpha+\kappa(U-\omega)\beta .
+\]
+其中 \(\ell\) 是仿射线性的，\(\kappa\) 是常数，二者均具有整的非分歧系数。由式~\eqref{eq:F3row}，行列式 \(\kappa\ell(\omega)=\pm\rho\) 是单位。因此 \(\ell(U)\) 也是单位，因为 \(U\) 与 \(\omega\) 具有相同的约化。在 \(s=(U-\omega)\kappa/\ell(U)\) 中，由 \(\partial U\) 的界知单位因子 \(\kappa/\ell(U)\) 的对数系数的赋值至少为 \(-h\)。这就证明了式~\eqref{eq:twochart}。
+
+\section{素数二处的二面体覆盖}
+
+在 \(\Z\) 上的本原和中，恰有一项为偶数。若为 \(B\) 或 \(C\)，则 \(U^3-1=2r/(1-r)\) 或 \(U^3+1\) 的相应公式中的因子 2 使接触增加 1。在阶至少为 3 时，即便计入 \(r\) 中的平方根，这一额外深度仍带来节省。
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:Dtwo}
+对 \(D\) 上 \(\Z\) 中的本原和 \(A=B+C\)，设 \(v\mid2\)，并用 \(m\) 记偶数项的阶。先设 \(m\ge3\)。若 \(A\) 为偶数，取 \(\gamma_v=0\)。否则，当 \(B\) 为偶数时令 \(j=0\)，当 \(C\) 为偶数时令 \(j=1\)，并取
+\[
+ \gamma_v=
+ \begin{cases}
+  3G_j(4)&m=3,\\
+  4G_j(4)+(m-4)T_j/2&m\ge4.
+ \end{cases}
+\]
+下表给出节省 \(-\lambda_v\) 的下界。最后一列给出该节省在 \(B,C\) 两种次序下（无论哪一项为偶数）的平均值的界。
+\[
+ \begin{array}{c|ccc|c}
+ & A\text{为偶数}& B\text{为偶数}& C\text{为偶数}&\text{平均}\\ \midrule
+ m=3   &4/13&.2383&.3081&.273\\
+ m\ge4 &4/13&.3065&.3097&4/13
+ \end{array}
+\]
+在已测项上把目标速率取为 \(mG_j(4)\) 时，这些界也成立。对 \(C\) 为偶数、阶 \(m=1,2\) 的情形，目标速率 \(mG_1(3)\) 分别给出 \(\lambda_v\le .04202-1/26,\ .08404-5/26\)。
+\end{lemma}
+
+\begin{proof}
+在纤维的每一点处对 \(g_v+b_2/3-\gamma_v\) 作界。由式~\eqref{eq:F3loss}，其平均为 \(-\lambda_v\)。在 \(1\le u<2\) 上将 \(u,2u\) 配对。\(4u\) 处的时隙出现在 \(1\le u<5/4\) 上，此集合的 \(dR\)-测度为 \(1/5\)。因此，在此区间上关于 \(dR(u)\) 的和改进 \(1/4\)，除以 \(R=13/10\) 后使 \(g_v\) 增加 \(1/26\)。
+
+\paragraph{项 \(A\) 为偶数。}
+由于 \(r^2=1-A/C\) 且 \(m>2\)，亨泽尔引理在 \(1\) 处给出 \(\Q_2\) 中的一个根，满足 \(\mathrm v(1-r)>1\)。\(1\pm r\) 的乘积为 \(A/C\)，故对任一根，它们的赋值按某种次序为 \(1,m-1\)，并且 \(b_2=1\)。在非分歧扩张中添入 \(\zeta\) 后，开立方根 \(U\) 所得扩张的次数整除 3。于是坐标卡中的整坐标 \(s\) 位于分歧指数至多为 3 的驯域中，由引理~\ref{lem:Fcoefficient} 得 \(\delta=\mathrm v(\partial s)\ge-2/3\)。取 \(w=c=0\)。若 \(\delta\ge-1/2\)，式~\eqref{FJ} 给出非负增益；否则 \(J_2(0;0,\delta)\ge-1/6\)，且式~\eqref{Ffour} 在所有 \(4u\) 出现之处增加 \(1/4\)。两种情形下都有
+\[
+ g_v+b_2/3\ \ge\ -\frac{10}{13}\cdot\frac12\cdot\frac16
+                   +\frac1{26}+\frac13=\frac4{13}.
+\]
+
+\paragraph{项 \(B\) 或 \(C\) 为偶数。}
+对 \(j=0\) 取 \(z=r\)，对 \(j=1\) 取 \(z=1/r\)，并令 \(\epsilon=(-1)^j\)。对所有 \(m\ge1\) 有
+\[
+ U^3-\epsilon=\frac{2\epsilon z}{1-z},\qquad
+ \mathrm v(z)=m/2,\qquad b_2=0 .
+\]
+由于 \(z^2\in\Q_2^\times\)，引理~\ref{lem:Fcoefficient} 给出 \(\mathrm v(\partial\log(z^2))\ge-1\)。在括号相容时，\(\partial\log(z^2)=2\partial\log z\)，故 \(\mathrm v(\partial\log z)\ge-2\)。由多项式法则得 \(\mathrm v(\partial(1-z))\ge\min(0,m/2-2)\)。因 \(1-z\) 是单位，乘积法则给出 \(\mathrm v(\partial\log(U^3-\epsilon))\ge-2\)。于是由式~\eqref{eq:twochart} 可取
+\[
+                    c=1+m/2,\qquad d=c-2 .
+\]
+对阶为一或二的 \(C\)，零权重分别给出 \(J_2=0,1/2\)。在第一种情形，式~\eqref{Ffour} 在 \(1\le u<5/4\) 上增加 \(1/4\)。因此增益至少为 \(1/26\) 与 \(5/26\)，符合所需。
+
+\paragraph{阶为三与四。}
+先对 \(u,2u\) 使用配对界，并孤立检验 \(4u\)。由于 \(dR(4u)=dR(u)/4\)，得到积分
+\[
+ \mathcal I=\int_1^2 J_2(wu;c,d)\,dR(u)
+          +\int_1^{5/4}\frac{I_1(4wu)}4\,dR(u).
+\]
+在阶为三时，同时检验全部三个时隙，使被积函数在 \(1\le u<5/4\) 上至少改进 \(\Delta\)。在阶为四时，保持 \(4u\) 孤立并令 \(\Delta=0\)。扣除旗标费用后得到
+\[
+ g_v\ge\frac{10}{13}\bigl(\mathcal I+\Delta/5-S_jw\bigr).
+\]
+下面列出权重与估计，其中 \(t\) 为 \(J_2\) 的断点（若存在）。所有这些权重在 \(1\le u<2\) 上满足 \(wu\le c\)。
+\[
+ \begin{array}{cc|cc|lc}
+ m&j&w& t & \mathcal I &\Delta\\ \midrule
+ 3&0&3/4&5/3 &3/4+(3/8)\log(10/9)&1/4\\
+ 3&1&0  &\text{--}&1/2&1/2\\
+ 4&0&7/8&12/7&41/40+(7/16)\log(288/245)&0\\
+ 4&1&1/2&\text{--}&3/4+(1/4)\log(5/2)&0
+ \end{array}
+\]
+对短旗标，\(J_2\) 是 \(d+1/2+wu/2\) 与 \(d+(c+1)/2-wu/2\) 的最小值，在 \(t=c/(2w)\) 处切换。这里 \(I_1(4wu)/4=c/4-wu/2\)。对长旗标，\(J_2\) 的第一分支处处适用，且 \(I_1(4wu)/4=wu/2\)。例如，对第一行的两个分支及孤立时隙积分，得到
+\[
+ \mathcal I=\frac25+\frac9{40}+\frac18
+ +\frac38\left(\log\frac53-\log\frac65-\log\frac54\right).
+\]
+
+在阶为三时，长旗标上由式~\eqref{Ffour} 得 \(\Delta=1/2\)，因为 \(\delta=\mathrm v(\partial s)\ge d=1/2\)。在短旗标上令 \(x=3u/4\)，于是在有三个时隙的区间上 \(3/4\le x<15/16\)。较大的 \(\delta\) 可以改进配对估计，而较小者可以改进 \(4u\) 的贡献。因此我们在两个估计中保留同一个实际的 \(\delta\)，并且只计入一次下层之和 \(L=\min(x,\delta)\)。式~\eqref{FJ} 与式~\eqref{Fextra} 给出
+\[
+ \begin{aligned}
+ J_2(x;c,\delta)&\ge 1+x/2+\min\{1/4,\delta-1/2\},\\
+ J_4(x;c,\delta)-L&\ge 5/8-x/2+\min\{1/4,(x-\delta)_+\}.
+ \end{aligned}
+\]
+第一行中 \(1+x/2=J_2(x;c,d)\)。第二行中 \(4x+1\ge c+1\)，且 \(5/8-x/2=I_1(4x)/4\)。由于 \(x\ge3/4\)，两个额外最小值之和至少为 \(1/4\)。因此 \(\Delta=1/4\) 足够。
+
+从 \(g_v\) 的界中减去 \(mG_j(4)\)，利用 \(S_0<.07193,\ S_1<.62123\) 以及按表中次序取自式~\eqref{eq:logs} 的三个对数下界 \(.10536,.16170,.91629\)，即得引理中 \(B,C\) 的四个节省值。对 \(m>4\)，数据 \(c,d\) 都从阶为四时的值增加 \((m-4)/2\)。阶为四的检验使用互不相交的配对和至多为 \(c/2\) 的权重，故引理~\ref{lem:F4inc} 给增益增加 \((m-4)T_j/2\)。由于 \(T_j/2>G_j(4)\)，这既覆盖提高后的目标速率，也覆盖 \(mG_j(4)\)。
+
+当 \(B\) 或 \(C\) 为偶数时，两个节省值的平均在 \(m=3\) 时至少为 \(.2732\)，在 \(m\ge4\) 时至少为 \(.3081>4/13\)。当 \(A\) 为偶数时，两种次序都至少给出 \(4/13\)。
+\end{proof}
+\section{素数二处的覆盖 \texorpdfstring{\(X\)}{X}}
+
+当 \(A\) 在二处的阶为三时，高度修正 \(b_2/3\) 允许在 \(X\) 上使用完整的速率 \(G(4)\)。在更高阶时，纤维的一半上与旗标的接触增大。我们将看到，仅这一半上的增益就覆盖了整个纤维上目标速率的提高。
+
+\begin{lemma}\label{lem:Xtwo}
+设 \(A=B+C\) 在 \(\Z\) 或 \(\E\) 上是本原的，且 \(v\mid2\)。假设 \(A,B,C\) 在 \(v\) 处的每个正赋值都至少为 3。在 \(X\) 上取 \(\gamma_v=G(4)\mathrm v(A)\)，则式~\eqref{eq:master} 中的损失满足
+\[
+ \lambda_v\le
+ \begin{cases}
+  3G(4)-1/6 & \mathrm v(A)\ge3,\\
+  7/24      & \mathrm v(BC)=3,\\
+  1/6       & \mathrm v(A)=0,\quad \mathrm v(BC)\ne3.
+ \end{cases}
+\]
+特别地，除非 \(\mathrm v(BC)=3\)，否则 \(\lambda_v\le1/6\)。
+\end{lemma}
+
+\begin{proof}
+在两种情形中，基域在二处都是非分歧的，因为 \(x^2+x+1\) 模二可分离。由引理~\ref{lem:Fcoefficient}，\(i^2=-1\) 给出 \(\mathrm v(\partial i)\ge-1\)。当 \(U\) 或 \(1/U\) 为整时，其一阶系数赋值的非正下界可传递到整坐标卡。事实上，式~\eqref{eq:F3row} 的矩阵元素非分歧且行列式为单位，故可以除以一个单位坐标。
+
+\paragraph{项 \(A\) 在 \(v\) 处是单位。}
+令 \(m=\mathrm v(BC)\)。在 \(\E\) 上可以有 \(m=0\)，例如 \(1=-\zeta-\zeta^2\)。取 \(T=t\) 或 \(1/t\)，使 \(\mathrm v(T)=m/4\)。\(1\pm T\) 都是单位；即使 \(m=0\) 也如此，因为此时 \(1-t^4=A/C\) 是单位。由于 \(T^4\) 属于非分歧基域，其对数系数的赋值至少为 \(-1\)，且在 \(m=0\) 时至少为 0。利用相容的括号得到
+\[
+ \mathrm v(\partial T)=m/4-2+\mathrm v(\partial\log(T^4))\ge
+ \begin{cases}
+   -2 & m=0,\\
+   m/4-3 & m\ge3 .
+ \end{cases}
+\]
+在 \(r=\pm i(1+T)/(1-T)\) 中，\(\partial T\) 的系数模整误差为 \(\pm 2i/(1-T)^2\)。其中的因子 2 补回一个单位的赋值。结合 \(\partial i\) 的界，得到 \(\mathrm v(\partial r)\ge-\ell\)，其中当 \(m=3\) 时 \(\ell=5/4\)，其余情形 \(\ell=1\)。由于 \(U^3=r\) 是单位，\(\partial U\) 满足同样的界。这里 \(\gamma_v=0\) 且 \(b_2=0\)，因为把 \(t\) 换成 \(1/t\) 不改变 \(b_2\)。引理~\ref{lem:F4off} 的零权重估计给出 \(\lambda_v\le-\mathcal O_{X,2}(\ell)=\ell/2-1/3\)，符合所需。
+
+\paragraph{项 \(A\) 的阶为 \(m\ge3\)。}
+此时 \(B\) 与 \(C\) 都是单位。先在非分歧扩张中求 \(t^4=1-A/C\) 的根 \(t_0=1+2z\)。展开得
+\[
+ z+3z^2+4z^3+2z^4=-\frac{A}{8C}.
+\]
+左端约化为 \(z+z^2\)，其导数为 1。当 \(m=3\) 时，在有限剩余域扩张中取一个根。由于右端是单位，该根不同于 \(0,1\)。当 \(m>3\) 时取根为零。两种选择都可由亨泽尔引理提升。由于 \(1+z\) 与 \(1+3z+4z^2+2z^3\) 都是单位，有 \(\mathrm v(z)=m-3\)。
+
+对 \(t=\pm t_0\)，\(1\pm t\) 的赋值按某种次序为 \(1,m-2\)，故 \(b_2=1\)。这里 \(r\) 是 \(i\) 乘以某个非分歧域中的元素。因此 \(\mathrm v(\partial\log r)\ge-1\)。由于 3 是单位，\(U\) 与 \(1/U\) 的对数系数满足同样的界。对由 \(U,1/U\) 中为整者所确定的坐标卡，应用引理~\ref{lem:F4off}（取 \(\ell=1\)）。在零权重处得到 \(g_v\ge-1/6\)，因此在这半个纤维上处处有 \(g_v+b_2/3\ge1/6\)。
+
+对 \(t=\epsilon i t_0\)，\(\epsilon=\pm1\)，有 \(b_2=1/2\)，因为 \(\mathrm v(1\pm i)=1/2<\mathrm v(t_0-1)\)。将 \(r\) 的分子与分母同乘 \(1+t\)，得
+\[
+ U^3+\epsilon=r+\epsilon
+   =-2z\,\frac{i(1+z)-\epsilon z}{1+2z(1+z)} .
+\]
+该分式在特征二中约化为 \(1+z-\epsilon z=1\)。由 \(\partial i\) 的界以及 \(\partial z\) 的整性，其对数系数的赋值至少为 \(-1\)。由非分歧性，\(-2z\) 满足同样的界。因此式~\eqref{eq:twochart} 在 \(\epsilon=-1\) 的短旗标上以及在 \(\epsilon=1\) 的长旗标上均给出 \(c=m-2,\ d=m-3\)。
+
+\(t=\pm i t_0\) 各自占纤维的四分之一。在这两个四分之一上，取 \((c,d,w)=(1,0,0)\) 的孤立估计给出 \(g_v=0\)，故同样有 \(g_v+b_2/3=1/6\)。将 \(c,d\) 增加 \(m-3\)，在短旗标上取 \(w=.48(m-3)\)，在长旗标上取 \(w=.37(m-3)\)。由引理~\ref{lem:F4inc}，这两个四分之一使整个纤维上的平均值的下界至少增加 \((m-3)T_X\)。由于 \(T_X>G(4)=.10729\)，得到
+\[
+ \lambda_v\le mG(4)-\frac16-(m-3)T_X
+             \le 3G(4)-\frac16<\frac16 .
+ \qedhere
+\]
+\end{proof}

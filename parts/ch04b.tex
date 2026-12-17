@@ -1,0 +1,138 @@
+\section{孤立频率与频率对}\label{subsec:pair}
+
+首先单独检验每个频率。放弃其他时隙的条件会扩大读取某一层所在的核，因此其最小赋值只会减小 \cite[\Hfull{E1separate}]{Height}。式~\eqref{Fcomparison} 中的常数 \(\Phi\) 已经计入了标量接触。于是，对于式~\eqref{Fdata} 中的界 \(c,d\)，\cite[\Hfull{lem:E1layers}]{Height} 允许在式~\eqref{eq:gain} 中作如下下界选择，以 \(\log p\) 为单位。
+\begin{equation}\label{Fisolated}
+ \begin{aligned}
+ g_v&=\frac1R\left(\int_0^\infty I_{a(z)}(wz)\,dR(z)-Sw\right),\\
+ I_0(x)&=0,\qquad I_1(x)=\min\{x/2,c-x/2\},\\
+ I_2(x)&=\min\{x,d,2c-x\}.
+ \end{aligned}
+\end{equation}
+例如，取 \((c,d)=(3/2,1/2)\) 且 \(w=1/2\)，在 \(z=3\) 处单层界为 \(3/4\)，双层界为 \(1/2\)。这是在 \(D\) 上对高频率仅使用一层的理由之一。
+
+当 \(p\ge5\) 时，每个基频 \(u\) 至多有一个时隙。在 \(2\) 和 \(3\) 处，可以联合检验 \(u\) 与 \(pu\)。如图~\ref{fig:slots} 所示，它们的阶在 \(D\) 上当 \(1\le u<\min(2,5/p)\) 时为 \(2,1\)，在 \(X\) 上当 \(1\le u<4/p\) 时为 \(2,2\)。
+
+关键在于，读取 \(pu\) 时保留 \(u\) 处的两个核条件。例如，在权重为零时，\(\partial s\) 的负赋值迫使 \(\theta(Y_2)\) 在该核上具有正赋值。我们将看到，此时 \(\theta_1(Y_2)\) 也具有正赋值，从而改进 \(pu\) 处第一个枢轴值的界。
+
+\begin{lemma}[两个频率]\label{lem:Fpair}
+假设式~\eqref{Fdata} 成立。设 \(1\le u<p\)，\(q=p^k\)（\(k\ge1\) 为整数），并设 \(u,qu\) 处的时隙的阶分别为 \(2,j\)。令 \(x=wu\)。由于 \(dR(qu)=dR(u)/q\)，每个上层枢轴值相对于 \(dR(u)\) 的权重为 \(1/q\)。对于任意可测的互不相交频率对的选择，可以将式~\eqref{Fisolated} 中的 \(I_2(x)+I_j(qx)/q\) 替换如下。
+\begin{enumerate}[label=\textup{(\roman{enumi})}]
+\item 当 \(j=1\) 且 \(x\le c\) 时，可以使用
+\begin{equation}\label{FJ}
+ \begin{aligned}
+ J_q(x;c,d)=\min\big\{&x/2+c/q,\ x/2+d+1/q,\\
+                      &3x/2+2/q,\ d-x/2+(c+1)/q\big\}.
+ \end{aligned}
+\end{equation}
+当 \(c=w=0\) 且 \(d\le0\) 时，该式为 \(\min\{0,d+1/q\}\)。
+
+更确切地说，独立于 \(x,q\) 固定 \(s\) 的一个括号，并令 \(\delta=\mathrm v(\partial s)\)。当先读取 \(u\) 处的两层时，其和为 \(L=\min(x,\delta)\)，且上层枢轴值满足
+\[
+                 m_{k,0}(u)/q\ \ge\ J_q(x;c,\delta)-L .
+\]
+即使 \(\delta>c\)，包括 \(\delta=+\infty\) 的情形，也在式~\eqref{FJ} 中使用同一最小值。
+\item 当 \(j=2\)、\(q=p\)、\(w=0\) 且 \(d\le0\) 时，可以使用
+\begin{equation}\label{Foff}
+              \min\{0,(2+(p+1)d)/p\}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+例如，在 \(p=2\) 处取 \(c=w=0,\ d=-1/2\)。对于 \(1\le u<2\)，对频率对 \(u,2u\) 的孤立界相对于 \(dR(u)\) 在 \(D\) 上之和为 \(-1/2\)，在 \(X\) 上之和为 \(-3/4\)。式~\eqref{FJ} 与式~\eqref{Foff} 将这两个界都提升为零。
+
+\begin{proof}
+在 \(u\) 处，可以通过放弃其他所有时隙的条件分别处理每一对。由此得到的界可以积分，因为选择只有有限多种，且每种选择都有有界的分段连续估计。先读取 \(u\) 处的两层。为了在 \(qu\) 处利用它们的公共核，注意到对 \(Y\in A_{\inf}\)，有
+\begin{equation}\label{Ftransport}
+ \mathrm v(\theta_k Y)\ge\min\{1,q\,\mathrm v(\theta Y)\}.
+\end{equation}
+事实上，\(Y-\langle\theta Y\rangle\in\xi A_{\inf}\)，且 \(\theta_k\langle t\rangle=t^q\)，而 \(\theta_k\xi=p-p^q\) 的赋值为一。
+
+\emph{两个下层。}
+两种情形下都有 \(x\le c\)。按 \textup{(i)} 的方式固定 \(\langle s\rangle\)，记 \(D_s=\partial s\)，于是 \(\delta=\mathrm v(D_s)\)。先设 \(x\) 为有理数。对于输入中使用的赋值为 \(x/2\) 的括号 \(T\)，取 \(r=\theta(T^2)\) 及 \(\langle r\rangle=T^2\)。于是 \(\mathrm v(r)=x\)，旗标坐标为
+\[
+   (Y_1,Y_2)=T^{-1}(\langle r\rangle y_1,y_2),
+   \qquad y_1,y_2\in A_{\inf}.
+\]
+我们先不含公因子 \(T^{-1}\) 计算，然后每层减去 \(x/2\) 以恢复它。事实上，它在每个 \(H_{k,2}\) 中都是单位，因此不改变核；而它在 \(qu\) 处的赋值为 \(-qx/2\)，上层枢轴值则带有权重 \(1/q\)。
+
+在此调整之前，第一个枢轴值来自求值 \(r\theta(y_1)+s\theta(y_2)\)，为 \(x\)。其核由
+\[
+ y_1=-\langle s/r\rangle y_2+\xi y,\qquad y\in A_{\inf},
+ \qquad \langle r\rangle\langle s/r\rangle=\langle s\rangle .
+\]
+给出。商括号是整的，因为 \(\mathrm v(s)\ge x\)。利用 \(\widetilde s_0=\langle s\rangle+\xi D_s\)，该核上在 \(H_{0,2}\) 中的输出成为
+\[
+ \langle r\rangle y_1+\widetilde s_0 y_2
+    =\xi\bigl(r\theta(y)+D_s\theta(y_2)\bigr).
+\]
+第二层读取 \(\xi\) 的系数。由于 \(y,y_2\) 独立变化，其枢轴值为 \(\min(x,\delta)\)。因此 \(u\) 处经过调整的和为
+\[
+                    L=x+\min(x,\delta)-2(x/2)=\min(x,\delta).
+\]
+在公共核上 \(r\theta(y)=-D_s\theta(y_2)\)。由于 \(y,y_2\) 是整的，该公共赋值至少为 \(\max(x,\delta)\)。因此，记 \(t_+=\max(t,0)\)，有
+\[
+ \begin{aligned}
+  \mathrm v(\theta y_2)&\ge (x-\delta)_+,
+  &\mathrm v(\theta_k y_2)&\ge e_2=\min\{1,q(x-\delta)_+\},\\
+  \mathrm v(\theta y)&\ge (\delta-x)_+,
+  &\mathrm v(\theta_k y)&\ge e_y=\min\{1,q(\delta-x)_+\},
+ \end{aligned}
+\]
+其中右列由式~\eqref{Ftransport} 得到。若 \(D_s=0\)，则第二层迫使 \(\theta(y)=0\)，从而 \(e_2=0,\ e_y=1\)。
+
+\emph{第一个上层。}
+在上层时隙处 \(\theta_k\widetilde s_k=s\)，而 \(\theta_k\langle s\rangle=s^q\)。因此，代入 \(y_1\) 得到调整前的第一个上层读数，
+\begin{equation}\label{Fhigh}
+       (s-s^q)\theta_k(y_2)+r^q\theta_k(\xi)\theta_k(y).
+\end{equation}
+由于 \(\mathrm v(s-s^q)\ge c\) 且 \(\mathrm v(\theta_k\xi)=1\)，恢复 \(T^{-1}\) 后有
+\begin{equation}\label{Fextra}
+ \frac{m_{k,0}(u)}q
+ \ge\frac1q\min\{c+e_2,qx+1+e_y\}-\frac x2
+          =J_q(x;c,\delta)-L.
+\end{equation}
+为展开最小值，使用 \(L+(x-\delta)_+=x\) 与 \(L+(\delta-x)_+=\delta\)。式~\eqref{FJ} 中的四项关于最后一个变元单调不减，因此在加上 \(L\) 后可以将 \(\delta\) 替换为 \(d\)。由枢轴值的连续性 \cite[\Hfull{lem:E1pivots}]{Height}，关于 \(L\) 的公式以及式~\eqref{Fextra} 中的界对实数 \(x\) 也成立。
+
+\emph{零权重下的第二个上层。}
+在情形~\textup{(ii)} 中取 \(q=p\)、\(x=0\) 且 \(T=1\)。必须在其第一个读数的核上把上层输出除以 \(\xi_1\)。作用 \(\varphi\) 以在 \(H_{0,2}\) 中工作，此时除数变为 \(\xi\)。由唯一性，\(s\) 在该处的代数提升仍为 \(\langle s\rangle+\xi D_s\)。令
+\[
+ a_s=\langle s\rangle-\langle s\rangle^p,\qquad
+ b=\varphi(\xi)=b_0+\xi,\qquad b_0=\langle p\rangle-\langle p\rangle^p .
+\]
+在下层核上，\(H_{0,2}\) 中的上层输出为
+\[
+              b\varphi(y)+(a_s+\xi D_s)\varphi(y_2).
+\]
+由于 \(\theta\varphi=\theta_1\)，用 \(\theta\) 对该表达式求值，即得到式~\eqref{Fhigh} 所给出的第一个上层。
+
+若 \(\delta\ge-1/p\)，在式~\eqref{Fextra} 中使用较弱的接触界 \(c=0\)。加上 \(L\) 可知，前三个加权枢轴值之和至少为 \(J_p(0;0,\delta)=\min\{0,\delta+1/p\}=0\)。在第一个上层读数的核上，整的部分 \(b\varphi(y)+a_s\varphi(y_2)\) 属于 \(\xi A_{\inf}\)。对第二层的其余贡献 \(D_s\theta_1(y_2)\) 也是整的，因为 \(\delta+e_2\ge0\)。
+
+现在设 \(\delta=-\ell<-1/p\)。此时即使除以 \(\xi\)，仍能在输出的一部分中保留因子 \(\langle p\rangle\)。由第二个下层方程，可以写 \(y_2=-\langle1/D_s\rangle y+\xi t\)，其中 \(t\in A_{\inf}\)。令 \(Y=\varphi(y)\)、\(Z=\varphi(t)\)、\(h=\langle1/D_s\rangle^p\)，于是 \(\varphi(y_2)=-hY+bZ\)。用下标 \(*\) 表示由 \(\theta\) 求值。由于 \(\mathrm v(h_*)=p\ell>1\) 且 \(\mathrm v(b_*)=1\)，第一个上层枢轴值至少为一。在其核上有
+\[
+          b_*(Y_*+a_{s,*}Z_*)=a_{s,*}h_*Y_* .
+\]
+展开 \(b=b_0+\xi\)，得到 \(H_{0,2}\) 中的完整输出为
+\[
+ b_0(Y+a_s Z)-a_s hY
+     +\xi\bigl(Y_*+a_{s,*}Z_*+D_s\,\theta_1(y_2)\bigr).
+\]
+\(A_{\inf}\) 中的差 \(b_0(Y+a_s Z)-a_s hY\) 的求值为零。\(b_0\) 与 \(h\) 均可被 \(\langle p\rangle\) 整除，后者是因为 \(p\ell>1\)。去掉该括号后，商仍有零求值，因此属于 \(\xi A_{\inf}\)。因此该差对第二层贡献至少为一的赋值。对于显式的 \(\xi\)-项，核方程给出 \(\mathrm v(Y_*+a_{s,*}Z_*)\ge p\ell-1\)，而 \(e_2=1\) 给出 \(\mathrm v(D_s\theta_1(y_2))\ge1-\ell\)。因此该频率对至少贡献
+\[
+ -\ell+\frac{1+\min\{p\ell-1,1-\ell\}}p
+         =\min\{0,(2-(p+1)\ell)/p\}.
+\]
+由于 \(d\le\delta\)，这证明了式~\eqref{Foff}。
+\end{proof}
+
+\paragraph{在 2 处的第三个频率。}
+在 \(p=2\) 时的 \(D\) 上，当 \(1\le u<5/4\) 时，可以在读取 \(u,2u\) 之后读取 \(4u\)。\(2u\) 处的额外条件只会缩小 \(4u\) 的核，因此引理~\ref{lem:Fpair}\textup{(i)} 中关于 \(m_{k,0}(u)/q\) 的界适用于两个上层时隙。当 \(x\le c\) 时，得到相对于 \(dR(u)\) 的下界
+\[
+           J_2(x;c,\delta)+J_4(x;c,\delta)-L,\qquad
+           L=\min(x,\delta).
+\]
+两个频率对都包含相同的两个下层，我们只计一次。可以将 \(J_2(x;c,\delta)\) 减弱为 \(J_2(x;c,d)\)。在 \(J_4(x;c,\delta)-L\) 中我们保留实际的 \(\delta\)，因为被减去的项也依赖于它。对于 \(w=0\)，式~\eqref{Fextra} 给出 \(4u\) 的该界为
+\begin{equation}\label{Ffour}
+ J_4(0;c,\delta)-\min(0,\delta)
+ =\tfrac14\min\{c+\min(1,4(-\delta)_+),\ 1+\min(1,4\delta_+)\}.
+\end{equation}
+当 \(c\ge1\) 或 \(\delta\le-1/2\) 时，它至少为 \(1/4\)。当 \(\delta\ge d\ge0\) 时，它至少为 \(\min\{c,2,1+4d\}/4\)。

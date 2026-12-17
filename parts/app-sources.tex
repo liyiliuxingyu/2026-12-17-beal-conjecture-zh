@@ -1,0 +1,76 @@
+\chapter{底本、版本与交付说明}\label{app:sources}
+
+\section{底本}
+
+本书翻译的底本是 OpenAI Math Release 预印本《Beal's conjecture and
+primes of order three》，原版日期为 2026 年 12 月 14 日。印刷版共
+\(45\) 页，\LaTeX{} 源文件为 \texttt{build/main.tex}，在仓库中随
+\texttt{paper.pdf} 一并发布。译者使用的版本信息如下：
+
+\begin{description}[leftmargin=3em,style=nextline,itemsep=2pt]
+\item[标题] \emph{Beal's conjecture and primes of order three}
+\item[作者] OpenAI
+\item[原版日期] 2026 年 12 月 14 日
+\item[页数] 45
+\item[仓库] \url{https://github.com/openai/math}
+\item[提交] \nolinkurl{d8a83e95f2784780115951f4e26343f0de305676}
+\item[论文目录] \nolinkurl{preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}
+\end{description}
+
+\noindent\texttt{paper.pdf} 的 SHA-256：\nolinkurl{3f090021c5c0f91171a41263b1286b29cba1c7c12d13b3a15ac820b7330389fe}
+
+\noindent\texttt{build/main.tex} 的 SHA-256：\nolinkurl{186ac2dc0717c50f642fd5b5fdaaec4adc0c780364b2fba8fad68e2726288c8a}
+
+论文自身还引用了同一仓库中的另外两篇预印本：
+\emph{Absolute spectral height inequalities on the projective line}
+和 \emph{The Erdős--Mollin--Walsh conjecture and gaps in powerful
+progressions}，分别以 \texttt{Height} 和 \texttt{Windows} 为文献键。
+书中外部定理、引理和公式的编号沿用原文中 \texttt{\textbackslash Hfull}、
+\texttt{\textbackslash Wfull} 等定位宏给出的值，其含义可在原文对应
+预印本中查得。
+
+\section{相关文献与链接}
+
+下列链接是原问题给出的相关文献与形式化材料，供核对原文使用；
+本卷没有把它们全文译出。其中 AMS Notices 的两篇页面需要相应的
+访问权限，其他条目可直接从出版方或 arXiv 获取。
+
+\begin{itemize}
+\item A. Beal 问题的提出与早期讨论：\\
+  \url{https://www.ams.org/notices/199711/beal.pdf}\\
+  \url{http://www.ams.org/notices/199803/commentary.pdf}
+\item A. Granville，相关综述：\\
+  \url{https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf}
+\item S. Siksek 与 M. Stoll，签名 \((3,4,5)\) 的广义费马方程：\\
+  \url{https://arxiv.org/abs/1103.1979}
+\item M. A. Bennett 等，广义费马方程综述：\\
+  \url{https://secure.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf}
+\item A. Ratcliffe 与 B. Grechuk，已解决情形的广义费马方程综述：\\
+  \url{https://arxiv.org/abs/2412.11933}
+\item Lean 4 形式化的范围说明：\\
+  \url{https://github.com/openai/math/blob/main/lean/docs/385.md}
+\item 论文及其 \LaTeX{} 源：\\
+  \url{https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}
+\end{itemize}
+
+\section{交付文件}
+
+本卷主要交付物为：
+
+\begin{enumerate}
+\item 中文 \texttt{ctexbook} PDF：《比尔猜想与阶为三的素数（附 Lean 4 形式化）》；
+\item 可重新编译的 XeLaTeX 源码包，含 \texttt{main.tex}、\texttt{preamble.tex}、
+      \texttt{parts/}、\texttt{lean-excerpts/}、\texttt{tools/}、源文与
+      QA 记录；
+\item Lean 4 源码压缩包，含 \texttt{lean/OAI/NumberTheory/Beal} 的
+      全部 \(655\) 个 \texttt{.lean} 文件、Comparator 目标与配置、
+      工具链与构建元数据；
+\item 说明与核对报告（本卷前言、附录和 \texttt{qa/} 目录）。
+\end{enumerate}
+
+\section{翻译的边界}
+
+译文按原文段落逐段翻译，保留数学公式与编号；原文的论证责任和
+优先权属于原作者。译者没有对论文的数学结论作独立审稿，也没有
+在本机重编译 Lean 工程。本书适合作为阅读原文时的中文对照；
+凡有歧义，以英文原文为准。

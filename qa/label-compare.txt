@@ -1,0 +1,15 @@
+Compare \newlabel numbers: original paper (pdfLaTeX) vs translation
+original labels: 78
+translation labels: 81
+common labels: 78
+original labels missing in translation: []
+numbering differences: 8
+  ('sec:beal', '2', '二')
+  ('sec:catalan', '9', '九')
+  ('sec:comparison', '4', '四')
+  ('sec:covers', '3', '三')
+  ('sec:orders', '7', '七')
+  ('sec:rates', '5', '五')
+  ('sec:repunit', '8', '八')
+  ('sec:small', '6', '六')
+Non-section labels with identical numbers: 70

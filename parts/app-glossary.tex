@@ -1,0 +1,111 @@
+\chapter{术语表}\label{app:glossary}
+
+下表列出本书使用的主要术语。英文原文用于与论文及 Lean 源码对照；
+同一条目在全书中保持一致。更完整的术语工作表随源文件
+\texttt{glossary.md} 交付。
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}
+                  >{\raggedright\arraybackslash}p{0.23\linewidth}
+                  >{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\toprule
+英文 & 中文 & 说明\\
+\midrule
+\endfirsthead
+\toprule
+英文 & 中文 & 说明\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\footnotesize 续下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Beal's conjecture & 比尔猜想（Beal 猜想） & 首次出现写全称\\
+primitive sum & 本原和 & 三项两两互素的非零整数之和\\
+term & 项 & \(A=B+C\) 中的 \(A,B,C\)\\
+\(r\)-full & \(r\)-满 & 每个素因子的阶至少为 \(r\)\\
+order of a prime & 素因子的阶 & \(v_p(T)\)；阶为三的素数即 \(v_p(T)=3\)\\
+prime orders & 素因子的阶（复数） & 按上下文与“素数阶”区分\\
+generalized Fermat equation & 广义费马方程 & \(x^i+y^j=z^k\)\\
+signature & 签名 & 指数三元组 \((i,j,k)\)\\
+hyperbolic signature & 双曲签名 & \(1/i+1/j+1/k<1\)\\
+radical & 根基 & 不同素因子之积 \(\rad\)\\
+\(abc\) estimate & \(abc\) 估计 & 引自文献 \texttt{abc}\\
+repunit & 循环单位数 & \(N_n(x)=(x^n-1)/(x-1)\)\\
+Nagell--Ljunggren equation & Nagell--Ljunggren 方程 & \(N_n(x)=y^q\)\\
+signed Catalan equation & 带符号卡塔兰方程 & \(\epsilon x^i+\delta y^j=1\)\\
+Eisenstein integers & 艾森斯坦整数 & \(\E=\Z[\zeta]\)\\
+unit & 单位 & 环中的可逆元\\
+norm & 范数 & \(N(u+v\zeta)=u^2-uv+v^2\)\\
+trace & 迹 & \(\Tr_{K/\Q}\)\\
+prime ideal & 素理想 & 艾森斯坦整数环中的素理想\\
+descent & 下降法 & 无穷递降论证\\
+Fermat's Last Theorem & 费马大定理 & \(x^n+y^n=z^n\)\\
+projective line & 射影直线 & \(\mathbb P^1\)\\
+cover & 覆盖 & 映射 \(D\to\mathbb P^1\)、\(X\to\mathbb P^1\)\\
+fibre & 纤维 & 覆盖在一点上方的逆像\\
+flag & 旗标 & 六个有理目标点（有理直线）\\
+short flag / long flag & 短旗标 / 长旗标 & 按高度 \(S_0,S_1\) 区分\\
+mark & 标记点 & 被检验的覆盖点\\
+contact & 接触（值） & 本原局部代表行列式的赋值\\
+depth & 深度 & 标记点到旗标的赋值距离\\
+mean height & 平均高度 & 纤维上点高度的算术平均\\
+height & 高度 & \(h(P_U)\)\\
+ramification index & 分歧指数 & 覆盖在分支点处的局部次数\\
+deck transformation & 覆盖变换 & 保纤维的自同构\\
+dihedral group & 二面体群 & 覆盖 \(D\) 的变换群\\
+metric & 度量 & 行向量范数\\
+local contact & 局部接触 & 有限位处的接触\\
+primitive row & 本原行 & 最小赋值为零的行\\
+local gain & 局部增益 & 式中的 \(g_v\)\\
+loss & 损失 & 目标与增益之差 \(\lambda_v\)\\
+rate & 速率 & 目标速率 \(r_{v,T}\)\\
+order profile & 阶剖面 & 层数函数 \(a(z)\)\\
+layer & 层 & 线性检验的读数层\\
+order (number of layers) & 阶 & 剖面中每层的层数\\
+pivot & 枢轴值 & 一层中最小的非零输出赋值\\
+frequency & 频率 & 检验参数 \(z>0\)\\
+base frequency & 基频 & \(u\in[1,p)\)\\
+slot & 时隙 & 频率 \(p^k u\) 的编号 \(k\)\\
+weight & 权重 & 旗标权重\\
+flag charge & 旗标费用 & 每个加权的旗标代价\\
+scalar contact & 标量接触 & 不同时隙层对之间的修正项\\
+archimedean form & 阿基米德形式 & 无穷位处的积分项\\
+tame & 驯 & 驯扩张、驯域\\
+unramified & 非分歧 & 剩余扩张可分且分歧指数为一\\
+uniformizer & 一致化子 & 局部域中生成极大理想的元素\\
+valuation & 赋值 & \(v_p\)、\(\mathrm v\)\\
+valuation ring & 赋值环 & \(\OO_{\C_p}\)\\
+tilt & 倾斜 & \(p\)-进完美化的等价范畴\\
+Witt vectors & 维特向量 & \(A_{\inf}=W(\OO_{\C_p^\flat})\)\\
+bracket & 括号 & Teichmüller 提升 \(\langle t\rangle\)\\
+Teichmüller lift & 泰希米勒提升 & 括号元素\\
+Frobenius automorphism & 弗罗贝尼乌斯自同构 & \(\varphi\)\\
+prism & 棱镜 & \(A_{\inf}\) 及其 Frobenius 结构\\
+evaluation & 求值 & \(\theta\)、\(\theta_k\)\\
+product rule & 乘积法则 & 一阶系数的乘积公式\\
+quotient rule & 商法则 & 一阶系数的商公式\\
+first-order coefficient & 一阶系数 & \(\partial t\)\\
+Hensel's lemma & 亨泽尔引理 & 局部求根\\
+simple-root lifting & 单根提升 & 单根可提升\\
+square class & 平方类 & \(\Q^\times/\Q^{\times2}\)\\
+isogeny & 同源 & 椭圆曲线之间的代数群同态\\
+rank & 秩 & Mordell--Weil 群的自由秩\\
+torsion & 挠子群 & 有限阶点\\
+Mordell--Weil theorem & Mordell--Weil 定理 & 有限生成定理\\
+Lutz--Nagell theorem & Lutz--Nagell 定理 & 挠点的整性与判别\\
+integer right triangle & 整数直角三角形 & 三边均为整数的直角三角形\\
+prime power & 素数幂 & \(p^e\)\\
+perfect power & 完全幂 & \(a^b\)，\(b\ge2\)\\
+totally ramified & 完全分歧 & 仅一个素理想\\
+residue characteristic & 剩余特征 & 剩余域的特征\\
+theorem & 定理 & \\
+lemma & 引理 & \\
+proposition & 命题 & \\
+corollary & 推论 & \\
+claim & 断言 & \\
+definition & 定义 & \\
+remark & 注 & \\
+proof & 证明 & \\
+\end{longtable}

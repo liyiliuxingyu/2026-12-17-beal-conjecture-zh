@@ -1,0 +1,121 @@
+\chapter{Lean 4 形式化}\label{app:lean}
+
+\section{范围与来源}
+
+本附录说明 \texttt{openai/math} 仓库中与比尔猜想相关的 Lean 4 形式化。
+底本仍是提交 \nolinkurl{d8a83e95f2784780115951f4e26343f0de305676}。
+仓库的说明文件 \texttt{lean/docs/385.md} 指出：Lean 证明了比尔猜想，
+即若正整数 \(x,y,z\) 满足
+\[
+ x^i+y^j=z^k,\qquad i,j,k\ge3,
+\]
+则 \(x,y,z\) 有公共素因子；当指数相等时，约化到两两互素的底数即得
+费马大定理。该文件同时说明：Lean 中比尔猜想的证明与论文的证明不同，
+而且该形式化不覆盖仓库其余论文的主结果。形式化的公开入口包括
+\nolinkurl{lean/OAI/NumberTheory/Beal/Main.lean}、
+\nolinkurl{lean/OAI/NumberTheory/Beal/GCD.lean} 与
+\nolinkurl{lean/OAI/NumberTheory/Beal/FermatLastTheorem.lean}，
+以及 Comparator 目标文件 \nolinkurl{lean/ComparatorChallenges/Beal.lean}
+和 \nolinkurl{lean/ComparatorChallenges/FermatLastTheorem.lean}。
+
+本卷所附的 Lean 源码压缩包包含 Beal 子树的全部 \(655\) 个 \texttt{.lean}
+文件、上述 Comparator 目标与配置文件，以及 \texttt{lean} 目录下的
+工具链版本、\texttt{lakefile.lean}、\texttt{lake-manifest.json} 和
+说明文件。完整构建还需要仓库中 Beal 子树之外的依赖（位于
+\nolinkurl{OAI.NumberTheory.ExtendedRiemannHypothesis.Price} 与
+\nolinkurl{OAI.NumberTheory.Transcendence} 等目录），它们可由同一提交
+检出。
+
+\section{形式陈述}
+
+Comparator 的目标文件用 \texttt{sorry} 占位给出待证命题。
+下面两个文件中的 \texttt{sorry} 只是目标声明的一部分，不是证明。
+
+\medskip
+\noindent\textbf{比尔猜想（Comparator 目标）}\par\smallskip
+\lstinputlisting[style=leanstyle]{lean-excerpts/ComparatorBeal.lean}
+
+\medskip
+\noindent\textbf{费马大定理（Comparator 目标）}\par\smallskip
+\lstinputlisting[style=leanstyle]{lean-excerpts/ComparatorFLT.lean}
+
+真正的比尔猜想证明入口在 \nolinkurl{lean/OAI/NumberTheory/Beal/Main.lean}：
+
+\lstinputlisting[style=leanstyle]{lean-excerpts/BealMain.lean}
+
+其主定理 \texttt{OAI.NumberTheory.Beal.conjecture} 的陈述是：对所有
+\(a,b,c,x,y,z:\mathbb N\)，若 \(a,b,c>0\)、\(x,y,z\ge3\) 且
+\(a^x+b^y=c^z\)，则存在素数 \(p\) 同时整除 \(a,b,c\)。
+\nolinkurl{lean/OAI/NumberTheory/Beal/GCD.lean} 把结论改写为
+\(\gcd\{A,B,C\}>1\) 的形式，并与 Formal Conjectures 中的
+\texttt{BealConjecture.bealConjecture} 对接：
+
+\lstinputlisting[style=leanstyle]{lean-excerpts/BealGCD.lean}
+
+费马大定理则由 \texttt{BealConjecture.beal\_conjecture} 约化到互素底数，
+再调用 Mathlib 中已有的约化：
+
+\lstinputlisting[style=leanstyle]{lean-excerpts/BealFLT.lean}
+
+\section{证明结构}
+
+从源码看，\texttt{Main.lean} 的 \texttt{conjecture} 由以下几部分组成：
+先是 \nolinkurl{global_of_spectral} 给出一个谱高度不等式，再由
+\nolinkurl{rationalBounds}、\nolinkurl{degreeSix_of_global} 与
+\nolinkurl{degreeTwelve_of_global} 得到两组有理高度界；随后
+\nolinkurl{conjecture_of_signature_families} 按约化指数把情形分成
+\(\{3,3,3\}\)、\(\{3,3,4\}\)、\(\{3,4,4\}\)、\((3,4,5)\)、
+\((3,3,p)\)（\(p\ge5\) 素数）、\((3,4,p)\)（\(p\ge7\) 素数）以及
+\(i\ge4\) 或 \(j\ge5\) 的“大指数”族，分别调用
+\nolinkurl{Pair.exclude}、\nolinkurl{exclude33k}、\nolinkurl{Edwards.exclude345}、
+\nolinkurl{Mordell.exclude34}、\nolinkurl{Klein.finite347} 等模块排除。
+这个论证路线与论文第 3--7 章的覆盖、局部检验与高度比较不同，
+也不直接对应论文中的定理编号。
+
+\section{静态核对与边界}
+
+本节只报告对源码的静态核对，没有在本机重新编译该 Lean 工程。
+核对对象是提交 \nolinkurl{d8a83e95f2784780115951f4e26343f0de305676}
+中的 \nolinkurl{lean/OAI/NumberTheory/Beal} 目录：
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+项目 & 数值 \\
+\midrule
+\texttt{.lean} 文件数 & \(655\)\\
+代码行数 & \(98\,128\)\\
+字节数 & \(5\,578\,255\)\\
+出现 \texttt{sorry} / \texttt{axiom} / \texttt{admit} 的次数 & \(0/0/0\)\\
+出现 \texttt{native\_decide} 的次数 & \(0\)\\
+出现 \texttt{decide} 的次数 & \(426\)\\
+Beal 子树外部的 \texttt{OAI} 导入模块数 & \(26\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+同时，\texttt{ComparatorChallenges/Beal.json} 与
+\texttt{FermatLastTheorem.json} 把允许公理限制为
+\texttt{propext}、\texttt{Quot.sound}、\texttt{Classical.choice} 三条。
+在这份源码中未发现 \texttt{sorry}、自定义公理或
+\texttt{native\_decide}；有限计算以 \texttt{decide}（以及内核约化）
+为主。不过，这些只是源码层面的核对。真正判定证明是否通过检查，仍需
+在完整仓库中按 Comparator 的说明构建并检查；本卷没有执行这一步，
+因此不宣称“本卷已复现通过”。仓库的检查流程为：准备
+\texttt{comparator}、\texttt{landrun} 与 \texttt{lean4export}，从
+\texttt{lean/} 目录运行 \texttt{lake update}、
+\texttt{lake exe cache get}，再对相应的 JSON 配置运行
+\texttt{lake env comparator}。该工程要求 Lean
+\texttt{v4.34.1}，并把 Mathlib 固定在一个具体提交上。
+
+\section{与论文的关系}
+
+\begin{itemize}
+\item 形式化证明的是比尔猜想的定量结论与费马大定理；论文还证明了
+Nagell--Ljunggren 方程的正整数解分类与有理数上的带符号卡塔兰方程，
+这些不在 \texttt{docs/385.md} 所述的形式化范围内。
+\item 形式化的比尔猜想证明与论文不同；不能用它替代论文第 2--7 章的
+论证，也不能把论文中的常数或局部界直接当作 Lean 定理。
+\item 论文与形式化是两个独立文本；本附录不判断二者的数学正确性，
+只说明源码的陈述、入口、规模与未复现的边界。
+\end{itemize}

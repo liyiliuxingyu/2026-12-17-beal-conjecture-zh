@@ -1,0 +1,75 @@
+\contentsline {chapter}{摘要}{ii}{chapter*.1}%
+\contentsline {chapter}{译者说明}{iii}{chapter*.2}%
+\contentsline {paragraph}{改排与编号。}{iii}{paragraph*.3}%
+\contentsline {paragraph}{术语与文风。}{iii}{paragraph*.4}%
+\contentsline {paragraph}{Lean 4 形式化。}{iii}{paragraph*.5}%
+\contentsline {paragraph}{责任。}{iii}{paragraph*.6}%
+\contentsline {chapter}{\numberline {第一章\hspace {.3em}}引言}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}素数的阶}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}广义费马方程}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}证明概览}{2}{section.1.3}%
+\contentsline {paragraph}{两个立方。}{2}{paragraph*.8}%
+\contentsline {paragraph}{两个覆盖。}{3}{paragraph*.9}%
+\contentsline {paragraph}{进一步应用。}{3}{paragraph*.10}%
+\contentsline {chapter}{\numberline {第二章\hspace {.3em}}比尔猜想的证明}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}至多一个指数等于三}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}两个立方之和的三个因子}{5}{section.2.2}%
+\contentsline {section}{\numberline {2.3}三个立方的下降}{6}{section.2.3}%
+\contentsline {section}{\numberline {2.4}根的迹}{6}{section.2.4}%
+\contentsline {section}{\numberline {2.5}结论}{8}{section.2.5}%
+\contentsline {chapter}{\numberline {第三章\hspace {.3em}}具有相同六个旗标的两个覆盖}{9}{chapter.3}%
+\contentsline {section}{\numberline {3.1}纤维与有理目标}{9}{section.3.1}%
+\contentsline {section}{\numberline {3.2}度量与局部接触}{10}{section.3.2}%
+\contentsline {section}{\numberline {3.3}平均高度}{11}{section.3.3}%
+\contentsline {chapter}{\numberline {第四章\hspace {.3em}}局部增益与平均高度}{14}{chapter.4}%
+\contentsline {section}{\numberline {4.1}局部检验与阶剖面}{14}{section.4.1}%
+\contentsline {paragraph}{单点比较。}{15}{paragraph*.11}%
+\contentsline {paragraph}{纤维上的高度比较。}{16}{paragraph*.12}%
+\contentsline {section}{\numberline {4.2}两个常数的求值}{16}{section.4.2}%
+\contentsline {section}{\numberline {4.3}局部提升与枢轴值}{17}{section.4.3}%
+\contentsline {paragraph}{两个提升。}{17}{paragraph*.13}%
+\contentsline {paragraph}{读取各层。}{18}{paragraph*.14}%
+\contentsline {section}{\numberline {4.4}孤立频率与频率对}{19}{section.4.4}%
+\contentsline {paragraph}{在 2 处的第三个频率。}{22}{paragraph*.15}%
+\contentsline {chapter}{\numberline {第五章\hspace {.3em}}来自素数阶的局部增益}{23}{chapter.5}%
+\contentsline {section}{\numberline {5.1}局部检验的求值}{23}{section.5.1}%
+\contentsline {paragraph}{孤立频率。}{23}{paragraph*.16}%
+\contentsline {section}{\numberline {5.2}大于三的素数}{25}{section.5.2}%
+\contentsline {paragraph}{二面体覆盖。}{26}{paragraph*.17}%
+\contentsline {paragraph}{覆盖 \(X\)。}{26}{paragraph*.18}%
+\contentsline {chapter}{\numberline {第六章\hspace {.3em}}素数二与三}{27}{chapter.6}%
+\contentsline {paragraph}{二处的接触。}{27}{paragraph*.19}%
+\contentsline {section}{\numberline {6.1}素数二处的二面体覆盖}{27}{section.6.1}%
+\contentsline {paragraph}{项 \(A\) 为偶数。}{28}{paragraph*.20}%
+\contentsline {paragraph}{项 \(B\) 或 \(C\) 为偶数。}{28}{paragraph*.21}%
+\contentsline {paragraph}{阶为三与四。}{28}{paragraph*.22}%
+\contentsline {section}{\numberline {6.2}素数二处的覆盖 \(X\)}{29}{section.6.2}%
+\contentsline {paragraph}{项 \(A\) 在 \(v\) 处是单位。}{29}{paragraph*.23}%
+\contentsline {paragraph}{项 \(A\) 的阶为 \(m\ge 3\)。}{30}{paragraph*.24}%
+\contentsline {section}{\numberline {6.3}在 3 处的立方根}{30}{section.6.3}%
+\contentsline {paragraph}{整坐标图。}{31}{paragraph*.25}%
+\contentsline {paragraph}{两个覆盖上的零权重检验。}{31}{paragraph*.26}%
+\contentsline {chapter}{\numberline {第七章\hspace {.3em}}从局部阶到高度界}{34}{chapter.7}%
+\contentsline {section}{\numberline {7.1}艾森斯坦界}{34}{section.7.1}%
+\contentsline {section}{\numberline {7.2}两个有理不等式}{34}{section.7.2}%
+\contentsline {section}{\numberline {7.3}利用任意一对得到的界}{36}{section.7.3}%
+\contentsline {section}{\numberline {7.4}三项之积}{37}{section.7.4}%
+\contentsline {section}{\numberline {7.5}两项各含阶为三的素因子}{37}{section.7.5}%
+\contentsline {section}{\numberline {7.6}含两个立方项的无穷族}{38}{section.7.6}%
+\contentsline {chapter}{\numberline {第八章\hspace {.3em}}循环单位数与 Nagell--Ljunggren 方程}{40}{chapter.8}%
+\contentsline {paragraph}{长度至少十四。}{41}{paragraph*.27}%
+\contentsline {paragraph}{长度十三。}{41}{paragraph*.28}%
+\contentsline {paragraph}{长度十二。}{42}{paragraph*.29}%
+\contentsline {chapter}{\numberline {第九章\hspace {.3em}}有理数上的卡塔兰方程}{44}{chapter.9}%
+\contentsline {chapter}{\numberline {附录 A\hspace {.3em}}Lean 4 形式化}{50}{appendix.A}%
+\contentsline {section}{\numberline {A.1}范围与来源}{50}{section.A.1}%
+\contentsline {section}{\numberline {A.2}形式陈述}{50}{section.A.2}%
+\contentsline {section}{\numberline {A.3}证明结构}{54}{section.A.3}%
+\contentsline {section}{\numberline {A.4}静态核对与边界}{55}{section.A.4}%
+\contentsline {section}{\numberline {A.5}与论文的关系}{55}{section.A.5}%
+\contentsline {chapter}{\numberline {附录 B\hspace {.3em}}术语表}{56}{appendix.B}%
+\contentsline {chapter}{\numberline {附录 C\hspace {.3em}}底本、版本与交付说明}{59}{appendix.C}%
+\contentsline {section}{\numberline {C.1}底本}{59}{section.C.1}%
+\contentsline {section}{\numberline {C.2}相关文献与链接}{59}{section.C.2}%
+\contentsline {section}{\numberline {C.3}交付文件}{60}{section.C.3}%
+\contentsline {section}{\numberline {C.4}翻译的边界}{60}{section.C.4}%

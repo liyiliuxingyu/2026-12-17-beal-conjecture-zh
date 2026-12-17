@@ -1,0 +1,85 @@
+Lean 4 Beal subtree static audit
+commit: d8a83e95f2784780115951f4e26343f0de305676
+path: lean/OAI/NumberTheory/Beal
+
+[1] files / lines / bytes
+lean files: 655
+lines: 98128
+bytes: 5578255
+
+[2] marker counts (whole-word grep)
+sorry          0
+axiom          0
+admit          0
+native_decide  0
+decide         426
+
+[3] external OAI imports (unique)
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Global
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Joint.Convex
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sampling
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Pure
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Push
+import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
+import OAI.NumberTheory.Transcendence.Arith.Gauge.Minkowski
+import OAI.NumberTheory.Transcendence.Arith.Geometry.MinimaBasic
+import OAI.NumberTheory.Transcendence.Arith.Local.Adic
+import OAI.NumberTheory.Transcendence.Arith.Local.Basic
+import OAI.NumberTheory.Transcendence.Arith.Place.Below
+import OAI.NumberTheory.Transcendence.Arith.Place.Padic
+import OAI.NumberTheory.Transcendence.Arith.Place.Product
+import OAI.NumberTheory.Transcendence.Arith.Place.RelativeLemmas
+import OAI.NumberTheory.Transcendence.Arith.Place.Value
+import OAI.NumberTheory.Transcendence.PeriodRelations.Score.Sectors
+import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Support
+import OAI.NumberTheory.Transcendence.Shared.Smooth
+import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
+import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
+import OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions
+
+[4] entry-point theorem declarations
+src/openai-math/lean/OAI/NumberTheory/Beal/Main.lean:31:theorem conjecture :
+src/openai-math/lean/OAI/NumberTheory/Beal/GCD.lean:33:def bealConjecture : Prop := ∀ {A B C x y z : ℕ},
+src/openai-math/lean/OAI/NumberTheory/Beal/GCD.lean:38:theorem beal_conjecture : bealConjecture := by
+src/openai-math/lean/OAI/NumberTheory/Beal/FermatLastTheorem.lean:32:theorem fermatLastTheorem : FermatLastTheorem := by
+
+[5] toolchain
+leanprover/lean4:v4.34.1
+
+[6] comparator configs
+{
+  "challenge_module": "ComparatorChallenges.Beal",
+  "solution_module": "OAI.NumberTheory.Beal.GCD",
+  "theorem_names": [
+    "BealConjecture.beal_conjecture"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
+
+{
+  "challenge_module": "ComparatorChallenges.FermatLastTheorem",
+  "solution_module": "OAI.NumberTheory.Beal.FermatLastTheorem",
+  "theorem_names": [
+    "OAI.NumberTheory.Beal.fermatLastTheorem"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
+
+[7] built by translator: no (static audit only)

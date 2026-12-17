@@ -1,0 +1,19 @@
+Title:           比尔猜想与阶为三的素数（附 Lean 4 形式化）
+Author:          OpenAI
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (20220710)
+CreationDate:    Thu Dec 17 21:57:57 2026 CST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           65
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       880799 bytes
+Optimized:       no
+PDF version:     1.5

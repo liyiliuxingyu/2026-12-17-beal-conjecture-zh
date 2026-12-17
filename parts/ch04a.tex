@@ -1,0 +1,290 @@
+\chapter{局部增益与平均高度}\label{sec:comparison}
+
+目标是将 \(D\) 上 \(L_B,L_C\) 的加权和，或 \(X\) 上 \(L_A\) 的倍数，与引理~\ref{lem:F3height} 中的平均高度作比较。对每一项 \(T\)，乘积公式给出
+\[
+ L_T=\sum_p\sum_{v\mid p} n_v\,\mathrm v(T)\log p,
+\]
+因为 \(T\) 的每个阿基米德共轭的模均为 \(|T|\)。
+通过检验纤维中的点如何逼近 \(T=0\) 上方的旗标，寻求正比于 \(\mathrm v(T)\) 的贡献。
+
+\section{局部检验与阶剖面}
+
+固定纤维中的一点，并在每个受检频率上以 \(P=P_U\) 为标记点。对 \(v\mid p\)，取一组幺模整旗标基 \(\alpha,\beta\)，并赋予 \([\alpha]\) 权重 \(w_v=w\log p\)，其中 \(w\ge0\)。记 \(S=h([\alpha])\)。
+仅在有限多个位、且仅对六个旗标使用正权重，此时 \(S=S_j\)，\(j=0,1\)。这些选择可以同时依赖于 \(v\) 与 \(P\)，但在各频率之间固定不变。
+
+我们在 \cite[\Hfull{thm:E}]{Height} 的谱高度不等式中描述这些检验，代数构造留待第~\ref{sec:lift}~节。在受检频率 \(z>0\) 且 \(zw\) 为有理数时，表示 \(P\) 的本原行作用于局部化维特环上的二分量列向量。我们在一个或两个\emph{层}中读取结果：先读取其在 \(\C_p\) 中的值，当该值为零时再读取其一阶系数。比值是 \(p\) 的幂的频率使用同一列向量，但在每个频率处的求值不同。对每次读取，将列向量限制到此前所有读取的公共核上。该层的\emph{枢轴值}是在此核上非零输出的最小赋值。对固定的频率与读取顺序，枢轴值通过关于权重的连续性延拓至实的 \(zw\)。
+
+例如，在接触值为 \(c>0\) 的旗标处单独检验单个频率。记 \(P=[\alpha+s\beta]\)，其中 \(\mathrm v(s)=c\)。当 \(zw\) 为有理数时，第一层读取 \(t_1+s t_2\)，其中两个旗标坐标的求值 \(t_1,t_2\) 在赋值分别至少为 \(zw/2,-zw/2\) 的 \(\C_p\) 元素中独立取值。于是由 \cite[\Hfull{lem:E1layers}]{Height}，对每个 \(zw\)，以 \(\mathrm v(p)=1\) 为单位的第一个枢轴值为
+\[
+             \min\{zw/2,c-zw/2\}
+\]
+它在 \(zw=c\) 处达到最大值 \(c/2\)。进一步限制列向量不会使该最小值减小。第二层贡献一个新的枢轴值，即使 \(s\) 为整的，这个新值也可能为负。在正权重下，第二个旗标坐标可能有负赋值。即使在零权重下，\(s\) 本身的一阶系数也可能有负赋值。
+基于这一原因，在 \(D\) 上的较高频率处只保留一层（见式~\eqref{Fisolated}）。层数称为\emph{阶}，由以下剖面给出
+\begin{equation}\label{Fprofiles}
+ a_D=2\,\mathbf 1_{[1,2)}+\mathbf 1_{[2,5)},\qquad
+ a_X=2\,\mathbf 1_{[1,4)}.
+\end{equation}
+记所选剖面为 \(a(z)\)，并令
+\[
+ dR(z)=\frac{dz}{z^2},\qquad R=\int_0^\infty a(z)\,dR(z)
+ =\begin{cases}13/10&\text{在 }D,\\ 3/2&\text{在 }X.\end{cases}
+\]
+
+为将使用同一列向量的频率归为一组，写 \(z=p^k u\)，其中 \(1\le u<p\)，\(k\in\Z\)。
+对每个这样的 \(u\)，\emph{时隙}是满足 \(a(p^k u)>0\) 的指标 \(k\)。当 \(p\ge5\) 时，只可能出现 \(k=0\)。
+图~\ref{fig:slots} 展示了 \(2\) 与 \(3\) 处的重叠情形。
+
+\begin{figure}[hbp]
+\centering
+\begin{tikzpicture}[x=3.65cm,y=.53cm,font=\small,text=ink,draw=ink]
+  \newcommand{\striporder}[4]{%
+    \ifnum#4=2\def\stripcolor{tealblue}\else\def\stripcolor{copper}\fi
+    \draw[draw=\stripcolor,fill=\stripcolor!10]
+      (#1,{#3-.41}) rectangle ({#2},{#3+.41});
+    \node[text=\stripcolor] at ({(#1+#2)/2},#3) {\(#4\)};}
+  \foreach \dx/\pp in {0/2,5.5/3}{
+    \begin{scope}[xshift=\dx cm]
+      \node at ({(1+\pp)/2},6.5) {\(p=\pp\)};
+      \node at (.67,5) {\(D\)};
+      \node at (.67,1.55) {\(X\)};
+      \foreach \y/\slot in {5.5/u,4.5/\pp u,2/u,1/\pp u}
+        \node[left] at (1,\y) {\(\slot\)};
+      \draw[ink!45] (1,3) -- (\pp,3);
+      \draw (1,.25) -- (\pp,.25) node[right] {\(u\)};
+      \foreach \x in {1,\pp}
+        \draw (\x,.25)--(\x,.1) node[below] {\(\x\)};
+      \ifnum\pp=2
+        \node[left] at (1,3.5) {\(4u\)};
+        \draw[ink!45,densely dotted] (1.25,3.09)--(1.25,.25);
+        \draw (1.25,.25)--(1.25,.1) node[below] {\(5/4\)};
+        \striporder{1}{2}{4.5}{1}
+        \striporder{1}{1.25}{3.5}{1}
+        \striporder{1}{2}{1}{2}
+      \else
+        \foreach \x/\y in {4/1,5/4.5}{
+          \draw[ink!45,densely dotted] ({\x/3},{\y-.41})--({\x/3},.25);
+          \draw ({\x/3},.25)--({\x/3},.1) node[below] {\(\x/3\)};}
+        \draw[ink!45,densely dotted] (2,5.09)--(2,.25);
+        \draw (2,.25)--(2,.1) node[below] {\(2\)};
+        \striporder{2}{3}{5.5}{1}
+        \striporder{1}{5/3}{4.5}{1}
+        \striporder{1}{4/3}{1}{2}
+      \fi
+      \striporder{1}{2}{5.5}{2}
+      \striporder{1}{\pp}{2}{2}
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{时隙阶 \(a(p^k u)\) 随基频 \(u\) 的变化。
+在每个覆盖中纵向读取，以确定一同受检的各层。
+例如，在 \(D\) 上 \(2\) 处，对 \(1\le u<5/4\)，三个频率 \(u,2u,4u\)
+一同出现，其阶为 \(2,1,1\)。}
+\label{fig:slots}
+\end{figure}
+
+记 \(m_{k,i}(u)\) 为时隙 \(k\) 处第 \(i\) 层的枢轴值，以 \(\mathrm v(p)=1\) 为单位。由于 \(dR(p^k u)=p^{-k}dR(u)\)，\cite[\Hfull{E1gain}]{Height} 中的积分和 \(D_v^0\) 满足
+\[
+ \frac{D_v^0}{\log p}
+ =\int_1^p\sum_k p^{-k}\sum_{0\le i<a(p^k u)} m_{k,i}(u)\,dR(u).
+\]
+该加权和与不同时隙各层的交错方式无关 \cite[\Hfull{lem:E1pivots}]{Height}。
+在几乎所有位处，权重为零、域非分歧，且每个列向量至多有一个时隙，因此由同一引理，每个枢轴值都为零。在其余位处，即使权重为零，也可能给出非零的枢轴值。
+
+作为\emph{局部增益}，可以取积分和（扣除旗标费用并按 \(R\) 归一化后）的任意有限支撑下界 \(g_v\)，即
+\begin{equation}\label{eq:gain}
+                 g_v\le\frac{D_v^0/\log p-Sw}{R}.
+\end{equation}
+因此，\(D\) 上的两个区间只承担一次旗标费用。
+我们将不同时隙中层对的修正项与 \(g_v\) 分开保留；该项在 \cite[\Hfull{sec:E1joint}]{Height} 中称为标量接触。它只依赖于 \(p\) 与剖面。
+
+\paragraph{单点比较。}
+使用第~\ref{sec:covers}~章的伽罗瓦域 \(E\) 与度量 \(L_\infty\)。由引理~\ref{lem:irr}，标记点是非有理的，因此 \cite[\Hfull{thm:W-stability}]{Height} 允许上述所有权重。在每个被赋予正权重的旗标处，其单位权重的费用为 \(\max\{S,-\tfrac12\int_0^\infty a(z)\,dz/z\}=S\)，因为两个 \(S_j\) 均为正。
+无需关于 \(h(P)\) 的下界。
+设 \(C_P,D_P\) 为 \cite[式~\Hlab{E1same} 与~\Hlab{E1opposite}]{Height} 中的两个阿基米德形式，\(C_p^0\) 为标量接触，则该定理给出
+\[
+ \sum_p\sum_{v\mid p}n_v
+    \bigl(D_v^0-\tfrac12 C_p^0-w_v S\bigr)
+ \le R h(P)+\tfrac12(C_P+D_P).
+\]
+在反射积分 \(D_P\) 中处处取 \(+1\)，得到上界 \(D_+\)。利用 \(\sum_{v\mid p}n_v=1\) 将标量接触移到右边，再除以 \(R\)。于是
+\begin{equation}\label{Fcomparison}
+ \sum_p\sum_{v\mid p} n_v g_v\log p\le h(P)+\Phi,
+ \qquad \Phi=\frac{C_P+D_++\sum_p C_p^0}{2R}.
+\end{equation}
+由于标记点不随频率变化，\(\Phi\) 只依赖于剖面。使用下一节证明的界
+\begin{equation}\label{Ffee}
+ \Phi_D<f_D=-.256040,\qquad \Phi_X<f_X=-.31891,
+\end{equation}
+
+\paragraph{纤维上的高度比较。}
+在 \(D\) 上取 \(\Z\) 上满足 \(|A|\le\min(|B|,|C|)\) 的本原和 \(A=B+C\)，或在 \(X\) 上取 \(\E\) 上的任意本原和。对每个 \(v\)，选择目标速率 \(r_{v,T}\)，允许其依赖于 \(v\) 处的重数，但在整个纤维上固定。令
+\begin{equation}\label{eq:F3loss}
+ \gamma_v=
+ \begin{cases}
+ r_{v,B}\mathrm v(B)+r_{v,C}\mathrm v(C)&\text{在 }D,\\
+ r_{v,A}\mathrm v(A)&\text{在 }X,
+ \end{cases}
+ \qquad
+ \lambda_v=\gamma_v-\overline{g_v+\delta_v}.
+\end{equation}
+上横线表示在整个纤维上取平均。将引理~\ref{lem:F3height} 中的有限高度修正 \(\delta_v\) 计作增益，因此 \(\lambda_v\) 度量相对于目标的损失。
+对给定的目标，增益的局部下界或损失的局部上界断言：存在满足式~\eqref{eq:gain} 与上述支撑条件的选择，使该界成立。对每个位与标记点，在所有频率上使用同一旗标基与权重。
+
+对式~\eqref{Fcomparison} 取平均，并利用式~\eqref{eq:F3height} 与式~\eqref{Ffee}，得到
+\begin{equation}\label{eq:master}
+ \sum_p\sum_{v\mid p}n_v\gamma_v\log p
+ <\frac H{3m}+\mathcal R(a,b,c)+\frac14\log3+f
+       +\sum_p\sum_{v\mid p}n_v\lambda_v\log p,
+\end{equation}
+其中 \((a,b,c)=(|A|,|B|,|C|)/M\)，且 \((m,\mathcal R,f)\) 在 \(D\) 上为 \((2,R_D,f_D)\)，在 \(X\) 上为 \((4,R_X^*,f_X)\)。
+因此，负的损失改进高度界。
+
+\section{两个常数的求值}
+\cite[\Hfull{E1gain}]{Height} 中的标量接触将不同时隙中的每一对层计数一次。将较高频率写为 \(z=p^j u\)，较低频率写为 \(z/p^{j-k}=p^k u\)，得到
+\[
+ \frac{C_p^0}{\log p}
+    =\int_1^p\sum_{k<j} p^{-j} a(p^k u)a(p^j u)\,dR(u).
+\]
+例如，在 \(D\) 上 \(2\) 处，位于 \(u,2u\) 的时隙贡献 \(\int_1^2 dR(u)=1/2\)，涉及 \(4u\) 的层对再增加 \(\tfrac34\int_1^{5/4}dR(u)=3/20\)。读取图~\ref{fig:slots} 中的全部重叠，得到
+\[
+ \sum_p C_p^0=
+ \begin{cases}
+   \tfrac{13}{20}\log 2+\tfrac4{15}\log 3&\text{在 }D,\\
+   \log 2+\tfrac13\log 3&\text{在 }X.
+ \end{cases}
+\]
+
+在倒数频率 \(t=1/z\) 下，\(dR\) 变为长度。各区间 \([l,h]\) 及其阶 \(b\)（忽略端点）分别为
+\[
+ D\colon\ ([1/5,1/2],1),\ ([1/2,1],2),\qquad
+ X\colon\ ([1/4,1],2).
+\]
+令 \(F(t)=t\log t\)，\(F(0)=0\)，并令 \(\Gamma=\gamma+\log(2\pi)\)，其中 \(\gamma\) 为 Euler 常数。
+由 \cite[\Hfull{E1same}]{Height}，每个区间对 \(C_P\) 贡献
+\[
+ \tfrac12 b^2\bigl[F(h)-F(l)-F(h-l)-(h-l)\Gamma\bigr].
+\]
+在 \(D\) 上，阶为 \(b'\) 的第二个区间 \([l',h']\) 还与第一个区间贡献一个交叉项：
+\[
+ -\tfrac12 bb'\bigl[F(h'-l)-F(l'-l)-F(h'-h)+F(l'-h)\bigr].
+\]
+对该交叉项，标记点一致，核为 \(1/|t-t'|\)。利用 \(F''(t)=1/t\) 与 \(F\) 在零处的连续性进行积分。
+对 \(D_+\)，核 \(1/(t+t')\) 对每个有序对（包括重复的情形）给出
+\[
+ \tfrac14 bb'\bigl[F(h+h')-F(h+l')-F(l+h')+F(l+l')\bigr].
+\]
+代入式~\eqref{Fcomparison} 得到
+\[
+ \begin{aligned}
+ 156\Phi_D&=132\log2-137\log3+90\log5+21\log7-69\Gamma,\\
+ 18\Phi_X&=69\log2-7\log3-15\log5-9\Gamma .
+ \end{aligned}
+\]
+为估计这里以及局部估计中的对数，提取 2 的幂，将其自变量约化到 \(1\le t\le2\)。对 \(y=(t-1)/(t+1)\)，对数的级数及其尾项的几何界给出
+\begin{equation}\label{eq:logs}
+ 0\le\log t-2\sum_{j=0}^{11}\frac{y^{2j+1}}{2j+1}
+ \le\frac{2y^{25}}{25(1-y^2)}.
+\end{equation}
+对 \(\log 2,\log 3,\log 5,\log 7\)，这分别给出下界
+\[
+ .69314718,\quad 1.09861228,\quad 1.60943791,\quad 1.94591014,
+\]
+加上 \(10^{-8}\) 即得上界。
+
+为估计 Euler 常数，令
+\[
+ g(n)=\sum_{j=1}^n\frac1j-\log n-\frac1{2n}
+           +\frac1{12n^2}-\frac1{120n^4},\qquad
+ g_+(n)=g(n)+\frac1{252n^6}.
+\]
+两者都趋于 \(\gamma\)。在每个前向差分中消去调和和，并将 \(n\) 换为 \(x>0\)。所得两个函数趋于零，且它们的导数（记 \(q=x(x+1)\)）分别为
+\[
+ -\frac{5q+1}{30q^5},\qquad \frac{63q^2+35q+5}{210q^7}.
+\]
+因此 \(g\) 递增而 \(g_+\) 递减。使用 \(g(10)<\gamma<g_+(10)\)，其中调和和为 \(7381/2520\)。
+在 \(\pi=16\arctan(1/5)-4\arctan(1/239)\) 中，每个交错级数取十项，并以下一项界定误差，得到 \(3.14159265358<\pi<3.14159265360\)。
+式~\eqref{eq:logs} 现在给出 \(2.41509272<\Gamma<2.41509275\)。取 \(\Gamma\) 的下端点（其系数均为负），并结合上述对数界，即证明式~\eqref{Ffee}。
+\section{局部提升与枢轴值}\label{sec:lift}
+
+为估计式~\eqref{eq:master} 中的损失，需要枢轴值的下界。固定位 \(v\mid p\)，并通过诱导 \(v\) 的嵌入将 \(E\) 视为 \(\overline{\Q}_p\subset\C_p\) 的子域。选取 \(\Z^2\) 的一组基 \(\alpha,\beta\)，使 \(P=[\alpha+s\beta]\)，其中 \(s\in E\) 在 \(v\) 处为整的。当不需要特定旗标时，总可通过坐标轴的排列做到这一点。
+此时行 \(\alpha+s\beta\) 是本原的。
+第一层通过 \(\mathrm v(s)\) 度量与 \([\alpha]\) 的接近程度。计算使用 \(s\) 的两个提升。
+一个属于公共列向量所用的环，在时隙 \(k\) 处的求值为 \(s^{p^k}\)。另一个在每个时隙处选取，使其在该处的求值为 \(s\)。在基础时隙 \(k=0\) 处，两个求值一致，而提升之差进入第二层。回顾 \cite[第~\Hlab{sec:E1}--\Hlab{sec:E1layers}~节]{Height} 中的构造。
+
+\paragraph{两个提升。}
+取 \(A_{\inf}=W(\OO_{\C_p^\flat})\)，即倾斜赋值环 \(\OO_{\C_p^\flat}=\varprojlim_{x\mapsto x^p}(\OO_{\C_p}/p)\) 上的 \(p\)-典型维特向量环 \cite{Witt1937}。
+对 \(t\in\OO_{\C_p}\)，选取根 \(t^{(0)}=t\)、\((t^{(i+1)})^p=t^{(i)}\)（\(i\ge0\)）。
+它们的约化给出倾斜中的一个元素，其泰希米勒提升记为 \(\langle t\rangle\)，称为 \(t\) 的一个\emph{括号}。
+括号的乘法对应于根系统的乘法。特别地，当 \(t\ne0\) 且 \(\mathrm v(t')\ge\mathrm v(t)\) 时，\(\langle t\rangle\) 在 \(A_{\inf}\) 中整除 \(\langle t'\rangle\)，这由逐坐标相除得到。具有相同有限赋值的括号相差一个单位因子。
+
+环 \(A_{\inf}\) 是整环，具有弗罗贝尼乌斯自同构 \(\varphi\) 与 Fontaine 的满射 \(\theta:A_{\inf}\to\OO_{\C_p}\) \cite[第~1.2.2~节]{FontainePeriodes}。固定 \(p\) 的一个括号。
+对 \(k\ge0\)，有
+\[
+ \begin{array}{lll}
+ \varphi\langle t\rangle=\langle t\rangle^p,&
+ \theta_k=\theta\varphi^k,&
+ \theta_k\langle t\rangle=t^{p^k},\\
+ \xi=p-\langle p\rangle,&
+ \xi_k=\varphi^{-k}\xi,&
+ \ker\theta_k=\xi_k A_{\inf}.
+ \end{array}
+\]
+在 \(H_{k,2}=A_{\inf}[1/p]/(\xi_k^2)\) 中，由 \(\theta_k\) 给出的求值以 \(\C_p\) 为像，且其核的平方为零。对任意 \(V\in\C_p\) 的提升，记 \(\xi_k V\) 为 \(\xi_k\) 与该提升之积。这使核作为 \(\C_p\)-向量空间与 \(\C_p\) 等同，因为取商之前 \(\xi_k\) 是正则的。将 \(A_{\inf}\) 在非零括号的集合处局部化。在 \(\operatorname{Frac}(A_{\inf})\) 的这个子环中，对非整的 \(t\) 令 \(\langle t\rangle=\langle 1/t\rangle^{-1}\)。映射 \(A_{\inf}\to H_{k,2}\) 延拓到该局部化，因为每个非零括号的求值均非零，因而是该处的单位。
+
+由 \cite[\Wfull{L:prism}]{Windows} 在 \(k=0\) 处以及一般情形下经 \(\varphi^k:H_{k,2}\to H_{0,2}\) 的传输，包含映射 \(\overline{\Q}_p\subset\C_p\) 唯一提升为 \(\Q_p\)-代数映射 \(t\mapsto\widetilde t_k\) 到 \(H_{k,2}\)。于是 \(\theta_k\widetilde t_k=t\) 且 \(\varphi^k\widetilde t_k=\widetilde t_0\)。
+按 \cite[\Wfull{def:coefficient}]{Windows} 对整的 \(t\) 定义 \(\partial t\in\C_p\) 为
+\[
+ \widetilde t_0=\langle t\rangle+\xi\,\partial t
+ \qquad(t\in\overline{\Q}_p)
+\]
+括号不必保持加法。由 \(\langle1\rangle=1\)，有 \(p\langle1\rangle-\langle p\rangle=\xi\)，故对上述选择有 \(\partial1=0\) 且 \(\partial p=1\)。
+
+在局部估计中，\(c\) 是与旗标接触值的下界。使用数据
+\begin{equation}\label{Fdata}
+ \mathrm v(s)\ge c,\qquad \mathrm v(\partial s)\ge d,\qquad
+ c\ge0,\quad d\le c .
+\end{equation}
+限制 \(d\le c\) 使这些界与 \(s\) 的根的选取无关，如下文引理~\ref{lem:Fcoefficient} 所示。
+
+\paragraph{读取各层。}
+对基础频率 \(1\le u<p\)，令 \(x=wu\)。先取 \(x\) 为有理数。设 \(T\) 是赋值为 \(x/2\) 的括号，即 \(\mathrm v(\theta T)=x/2\)。\(u\) 处的所有时隙使用同一输入列向量 \(\boldsymbol y\in A_{\inf}[1/T]^2\)，满足
+\[
+ Y_1=\alpha\boldsymbol y\in T A_{\inf},\qquad
+ Y_2=\beta\boldsymbol y\in T^{-1}A_{\inf}.
+\]
+由幺模性，两个坐标独立取值。
+在时隙 \(k\) 处，括号 \(T\) 的求值是一个赋值为 \(p^k x/2=zw/2\) 的元素，其中 \(z=p^k u\)。由于 \(\theta_k\) 将 \(A_{\inf}\) 满射到 \(\OO_{\C_p}\)，这给出上述孤立检验中的两个取值范围。构造
+\[
+ F_k=Y_1+\widetilde s_k Y_2\quad\text{在 }H_{k,2}.
+\]
+在第零层读取 \(\theta_k F_k\)，对阶为二的时隙在第一层读取 \(\theta_k(F_k/\xi_k)\)。每一步都将输入限制到此前所有读取的公共核。于是在第一层有 \(F_k\in\xi_k H_{k,2}\)。任意两个除以 \(\xi_k\) 的商相差 \(\xi_k H_{k,2}\) 中的一个元素，故给出相同的求值。枢轴值 \(m_{k,i}(u)\) 是第 \(i\) 层非零输出的最小赋值 \(\mathrm v\)。这些最小值存在，并连续延拓到实的 \(x\)。只要在每个时隙中第零层先于第一层，其带权重 \(p^{-k}\) 的和便与读取顺序无关 \cite[\Hfull{lem:E1pivots}]{Height}。
+
+对相容的括号，一阶系数精确满足乘积法则。对整元素之和，必须允许整的误差。
+
+\begin{lemma}[一阶系数]\label{lem:Fcoefficient}
+对 \(\Q_p\) 上的代数自变量，当括号的乘法相容时，\(\partial\) 满足乘积法则。对 \(t\ne0\)，令 \(\partial\log t=(\partial t)/t\)。在 \(\xi\) 固定时，改变 \(t\) 的根会使 \(\partial\log t\) 相差一个整元素。对 \(\Z_p\) 上的多项式 \(Q\) 与整的代数自变量 \(\mathbf t\)，
+\[
+ Q(\mathbf t)=0\quad\Longrightarrow\quad
+ \sum_i Q_{X_i}(\mathbf t)\,\partial t_i\in\OO_{\C_p}.
+\]
+在 \(\Q_p\) 的一个分歧指数为 \(e_0\) 的有限驯扩张中，
+\[
+ \mathrm v(\partial\log t)\ge-1\quad(t\ne0),\qquad
+ \mathrm v(\partial t)\ge\max\{-1+1/e_0,\mathrm v(t)-1\}
+       \quad(t\ \text{整的}).
+\]
+对非分歧单位 \(a\) 与 \(m\in\Z\)，有
+\(\partial\log(p^m a)\equiv m/p\pmod{\OO_{\C_p}}\)。
+\end{lemma}
+
+\begin{proof}
+为证明乘积法则，将 \(H_{0,2}\) 中的展开式相乘。
+由根系统相除并在 \(\theta\) 处求值，对 \(t\ne0\)，两个括号之比属于 \(1+\xi A_{\inf}\)。
+这证明了关于选取的断言。将 \(\xi\) 换为 \(A_{\inf}\) 中 \(\ker\theta\) 的另一个生成元，会使系数乘以 \(A_{\inf}\) 中某个单位的求值。对多项式法则，\(Q\) 在代数提升上为零。它在括号上的值属于 \(\xi A_{\inf}\)，因为其求值为零。展开到一阶即得所断言的整性。将其应用于 \(\Z_p\) 上多项式所满足的 \(YB(\mathbf t)-A(\mathbf t)=0\)：当 \(B(\mathbf t)\) 为单位且输入为整时，便可在模整的误差下使用通常的商法则。
+
+多项式法则通过使用具有可分约化的生成元，再使用该生成元的多项式，给出 \(\partial\) 在非分歧整数上的整性。对最大非分歧子域上的一个一致化子 \(\pi\)，其 Eisenstein 多项式在 \(\pi\) 处的导数的赋值为 \(1-1/e_0\)。事实上，由于 \(p\nmid e_0\)，导数的主项具有该赋值，而其余各项的赋值至少为一。将系数视为多项式法则的自变量，得到 \(\mathrm v(\partial\pi)\ge-1+1/e_0\)。由 \(\pi\) 的多项式表示，此界可延拓到该域的所有整数。将非零的 \(t\) 分解为 \(\pi\) 的幂与一个单位的乘积，便得到对数界，从而得到关于 \(\partial t\) 的另一个估计。最后的同余由使用 \(\partial p=1\) 与 \(\partial a\) 的整性得出。
+\end{proof}
+
+例如，设 \(p\) 为奇数且 \(s^2=p\)，并按 \cite[\Wfull{L:local}]{Windows} 取 \(\langle p\rangle=\langle s\rangle^2\)。则 \(2s\,\partial s=1\)，故 \(\mathrm v(\partial s)=-1/2\)，尽管 \(s\) 是整的。
+
+在证明 \(\mathrm v(\partial\log t)\) 的非正下界时，可以对每个乘积或商分别选取相容的括号。由于 \(d\le c\)，这在式~\eqref{Fdata} 中已经足够。为了保留 \(\mathrm v(\partial s)\) 的正下界，常在使用乘积法则之前先分解 \(s\)。

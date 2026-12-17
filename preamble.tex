@@ -1,0 +1,173 @@
+% !TEX program = xelatex
+% ======================================================================
+%  比尔猜想与阶为三的素数（附 Lean 4 形式化）
+%  中文严谨译本；编译：xelatex main.tex 两遍
+% ======================================================================
+
+% ---------- 页面与字体 ----------
+\usepackage[a4paper,hmargin=27mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\setmonofont{DejaVu Sans Mono}
+
+% ---------- 数学与表格 ----------
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{booktabs,array,longtable,enumitem}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18324C}
+\definecolor{tealblue}{HTML}{006355}
+\definecolor{copper}{HTML}{99431C}
+
+% ---------- TikZ ----------
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,decorations.pathreplacing,fit,backgrounds}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+
+% ---------- 版式 ----------
+\linespread{1.16}
+\setlength{\emergencystretch}{2.4em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\parskip}{1pt plus .25pt}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=7000\widowpenalty=7000
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.08}
+
+% ---------- 定理环境（章内编号，与原文节内编号一致） ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{claim}[theorem]{断言}
+\newtheorem{conjecture}[theorem]{猜想}
+\newtheorem{fact}[theorem]{事实}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{convention}[theorem]{约定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{notation}[theorem]{记号}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+% ---------- 引用与超链接 ----------
+\usepackage{xurl}
+\usepackage[breaklinks=true,bookmarksnumbered=true,bookmarksdepth=2,colorlinks=true,linkcolor=ink,urlcolor=tealblue,citecolor=tealblue,pdfauthor={OpenAI},pdftitle={比尔猜想与阶为三的素数（附 Lean 4 形式化）}]{hyperref}
+\usepackage{bookmark}
+\usepackage[figure]{hypcap}
+\urlstyle{same}
+\pdfstringdefDisableCommands{\def\C{C}\def\Z{Z}\def\Q{Q}\def\R{R}\def\E{E}\def\F{F}\def\quad{ }\def\qquad{ }\def\zeta{zeta}\def\rho{rho}\def\ell{l}\def\le{<=}\def\ge{>=}}
+
+\makeatletter
+\def\@pnumwidth{2.2em}
+\def\@tocrmarg{3em}
+\makeatother
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+  keepspaces=true,extendedchars=true,inputencoding=utf8,showstringspaces=false}
+\lstdefinelanguage{Lean4}{
+  morekeywords=[1]{import,open,scoped,noncomputable,def,structure,where,theorem,lemma,by,let,if,then,else,fun,namespace,end,section,variable,universe,instance,class,abbrev,inductive,match,with,do,return,have,show,from,calc,rw,exact,apply,intro,refine,obtain,rcases,constructor,private,protected,partial,unsafe,axiom,constant,example,sorry,module,public},
+  morekeywords=[2]{Prop,Type,Sort},
+  morekeywords=[3]{sorry},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]"
+}
+\lstdefinestyle{leanstyle}{
+  language=Lean4,
+  basicstyle=\footnotesize\ttfamily,
+  keywordstyle=[1]\color{blue!60!black}\bfseries,
+  keywordstyle=[2]\color{blue!60!black},
+  keywordstyle=[3]\color{red!70!black}\bfseries,
+  commentstyle=\color{gray!80!black},
+  numbers=left,
+  numberstyle=\tiny\color{gray!85!black},
+  numbersep=8pt,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=18pt,
+  xrightmargin=4pt,
+  rulecolor=\color{gray!40},
+  backgroundcolor=\color{gray!4},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  extendedchars=true,
+  inputencoding=utf8,
+  mathescape=false,
+  upquote=true,
+  showstringspaces=false
+}
+
+% ---------- 论文自定义宏（逐字取自原文） ----------
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}\DeclareMathOperator{\vol}{vol}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}\DeclareMathOperator{\End}{End}\DeclareMathOperator{\Aut}{Aut}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+% 外部文献定位宏。输出文字改为中文；标签与编号不变。
+\newcommand{\locator}[4]{%
+  \expandafter\def\csname #1lab@#2\endcsname{#4}%
+  \expandafter\def\csname #1full@#2\endcsname{#3~#4}}
+\newcommand{\getlocator}[2]{\ifcsname #1@#2\endcsname\csname #1@#2\endcsname
+   \else\PackageError{Companion}{Unknown #1 reference #2}{}\fi}
+\newcommand{\Plab}[1]{\getlocator{Plab}{#1}}
+\newcommand{\Pfull}[1]{\getlocator{Pfull}{#1}}
+\newcommand{\Wlab}[1]{\getlocator{Wlab}{#1}}
+\newcommand{\Wfull}[1]{\getlocator{Wfull}{#1}}
+\newcommand{\Hlab}[1]{\getlocator{Hlab}{#1}}
+\newcommand{\Hfull}[1]{\getlocator{Hfull}{#1}}
+\locator{W}{A:cover}{节}{15.2}
+\locator{W}{A:six}{式}{(15.13)}
+\locator{W}{L:local}{节}{2.3}
+\locator{W}{L:prism}{引理}{2.7}
+\locator{W}{def:coefficient}{定义}{2.8}
+\locator{H}{E1gain}{式}{(2.2)}
+\locator{H}{E1opposite}{式}{(2.4)}
+\locator{H}{E1same}{式}{(2.3)}
+\locator{H}{E1separate}{式}{(2.7)}
+\locator{H}{lem:E1layers}{引理}{2.4}
+\locator{H}{lem:E1pivots}{引理}{2.2}
+\locator{H}{sec:E1}{节}{2.1}
+\locator{H}{sec:E1joint}{节}{2.2}
+\locator{H}{sec:E1layers}{节}{2.3}
+\locator{H}{thm:E}{定理}{2.1}
+\locator{H}{thm:W-stability}{定理}{3.3}
+\newcommand{\paperpart}[1]{\clearpage\part{#1}\thispagestyle{plain}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+% ---------- 常用简写 ----------
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+% 摘要环境（前言中使用）
+\newenvironment{cnabstract}
+  {\chapter*{摘要}\addcontentsline{toc}{chapter}{摘要}\markboth{摘要}{}}
+  {\clearpage}

@@ -1,0 +1,365 @@
+\chapter{比尔猜想的证明}\label{sec:beal}
+
+本章始终假设定理~\ref{thm:orders} 与定理~\ref{thm:eisenstein}。
+它们在第~\ref{sec:covers}~章至第~\ref{sec:orders}~章中的证明与这里的
+论证无关。
+
+\section{至多一个指数等于三}
+
+指数至少为四的项是 \(4\)-满的，即使它同时也是一个立方，例如
+\(2^{12}=16^3\)。若定理~\ref{thm:beal} 中的幂构成一个本原和，
+且 \(i,j,k\) 中至多一个等于三，则定理~\ref{thm:orders} 因此给出
+\(z^k<2^{57}\)。
+
+对双曲签名的本原解，Sikora \cite[\S2，第~2~页]{Sikora} 报告了如下
+搜索：当最小指数分别为三、四以及五至 \(113\) 时，\(z^k\) 的搜索
+范围分别低于 \(2^{80},2^{100},2^{113}\)。Ratcliffe 与 Grechuk
+\cite[预印本，命题~1.3 与表~1.2]{RatcliffeGrechuk} 在去掉其
+表~1.1 中的签名后搜索到 \(2^{100}\)。界 \(2^{57}\) 使我们能够直接
+枚举幂值，而不必事先排除任何签名。
+
+\begin{lemma}[有限计算]\label{lem:bounded}
+不存在由正整数 \(x,y,z\) 与整数指数 \(i,j,k\ge3\) 构成的本原和
+\(x^i+y^j=z^k<2^{57}\)，其中至多一个等于三。
+\end{lemma}
+\begin{proof}
+令 \(N=2^{57}\)。设 \(S\) 由满足 \(b\ge1\)、\(e\ge4\) 的幂
+\(b^e<N\) 组成，令 \(T\) 为 \(S\) 与小于 \(N\) 的正立方之并。
+三个值中至少有两个属于 \(S\)。选取两个这样的值 \(u\le v\)。
+若它们是两个被加项，则第三个值是 \(u+v\)；否则 \(v=z^k\)，
+第三个值是 \(v-u\)。两种情形下第三个值都属于 \(T\)。反之，
+每次这样的成员判定都给出一个所述类型的和，而它是本原的当且仅当
+\(\gcd(u,v)=1\)。
+
+每次成功的成员判定计一次命中，因此同一个恒等式可能给出多次命中。
+每个计数从零开始。
+\begin{quote}\small
+\begin{minipage}{\linewidth}
+\begin{tabbing}
+\qquad\=\qquad\=\qquad\=\kill
+\(S\gets\{1\}\)\\
+\textbf{对} \(b=2,3,\ldots\)，当 \(b^4<N\)\\
+\> \(p\gets b^4\)\\
+\> \textbf{重复}\\
+\>\> 把 \(p\) 插入 \(S\)\\
+\>\> \textbf{若} \(p>\lfloor(N-1)/b\rfloor\)，\textbf{跳出}\\
+\>\> \(p\gets bp\)\\
+\(T\gets S\cup\{b^3:1\le b<2^{19}\}\)\\
+\textbf{对} \(u,v\in S\)，\(u\le v\)\\
+\> \textbf{对} \(w=u+v,\,v-u\)\\
+\>\> \textbf{若} \(w\in T\)，则在其所在行计一次命中；若 \(\gcd(u,v)=1\)，再计一次本原命中。
+\end{tabbing}
+\end{minipage}
+\end{quote}
+得到 \(|S|=23\,299\)、\(|T|=546\,773\)，以及 \(271\,433\,350\)
+对（含对角对）。计数如下：
+\[
+\begin{array}{crr}
+ w &\text{命中次数}&\text{本原命中次数}\\ \midrule
+ u+v &167&0\\
+ v-u &258&0
+\end{array}
+\]
+所有运算都可用无符号 \(64\) 位算术完成。第一个失败的第四次幂检验
+满足 \(b\le2^{15}\)，循环内部的乘积由除法检验保护，且
+\(u+v<2^{58}\)。
+\end{proof}
+
+\section{两个立方之和的三个因子}
+
+设定理~\ref{thm:beal} 中的幂构成一个至少有两个指数等于三的
+本原和。若所选的两个立方中有一个在右端，则通过把另一个立方的
+底数变号将其移到右端，再交换两边。重新标号后得到
+\(x^3+y^3=z^k\)，其中 \(z>0\)。在分解式
+\[
+ x^3+y^3=(x+y)(x+\zeta y)(x+\zeta^2y)
+\]
+中，仿照 Gauss \cite[第~389~页]{GaussCubes}，分别把后两个因子
+乘以 \(\zeta\) 与 \(\zeta^2\)。这保持乘积不变，并使三个因子之和
+为零。去掉它们位于 \(3\) 上方的公因子（若存在），便可在
+\(k\ge4\) 时应用定理~\ref{thm:eisenstein}。
+
+\begin{lemma}\label{lem:fourier}
+设 \(x,y,z\) 是两两互素的非零整数，\(z>0\)，且对整数 \(k\ge3\)
+有 \(x^3+y^3=z^k\)。令
+\[
+ S=x+y,\qquad \beta=\zeta x+\zeta^2y,\qquad
+ Q=\beta\bar\beta=x^2-xy+y^2,\qquad j=\mathbf1_{3\mid S}.
+\]
+则 \(S>0\)，\(v_3(Q)=j\)，且 \(Q/3^j\) 与 \(6S\) 互素。
+三个项
+\[
+ \frac S{\rho^j},\qquad \frac\beta{\rho^j},\qquad
+ \frac{\bar\beta}{\rho^j}
+\]
+在 \(\E\) 中构成一个本原和。在 \((\rho)\) 之外，这个和中所有
+素理想的阶都是 \(k\) 的倍数。最后两项在 \((\rho)\) 处的阶为零。
+若 \(k\ge4\)，则三个项都是 \(4\)-满的；记它们的最大模为 \(M\)，有
+\[
+ 7^k\le Q/3^j\le M^2<e^{75.08},\qquad k\le38.
+\]
+\end{lemma}
+\begin{proof}
+有 \(SQ=z^k\) 且 \(Q>0\)，故 \(S>0\)。由
+\(S+\beta+\bar\beta=0\)，若一个素理想整除其中两个形式，则也整除
+第三个，从而整除 \(\rho y=\zeta S-\beta\)。由于 \(\gcd(S,y)=1\)，
+它必须整除 \(\rho\)。
+
+有 \(\rho^2=-3\)，且 \(\E/(\rho)=\F_3\)，其中
+\(\zeta\equiv1\bmod\rho\)。因此 \(v_\rho(S)=2v_3(S)\)，且三个
+形式模 \(\rho\) 都化为 \(S\)。若 \(3\mid S\)，则 \(3\nmid y\)，
+于是 \(\beta=\zeta S-\rho y\) 的两个加项的阶分别至少为二和恰为一。
+由此可知 \(v_\rho(\beta)=v_\rho(\bar\beta)=j\)，且
+\(v_3(Q)=j\)。因此把三个形式都除以 \(\rho^j\) 后得到一个本原和。
+在其他每个素理想处，由于只有一个因子有贡献，每个正的阶都等于
+\(z^k\) 的阶。又 \(\gcd(x,y)=1\) 使 \(Q\) 为奇数，并使 \(S\) 与
+\(xy\) 互素。因此由 \(Q=S^2-3xy\) 得 \(\gcd(Q/3^j,6S)=1\)。
+
+现设 \(k\ge4\)。若 \(j=1\)，则 \(v_3(S)=kv_3(z)-1\)，且
+\(v_\rho(S/\rho)=2kv_3(z)-3\ge2k-3\)。因此三个项都是 \(4\)-满的。
+定理~\ref{thm:eisenstein} 给出
+\[
+ Q/3^j=|\beta/\rho^j|^2\le M^2<e^{75.08}.
+\]
+
+为得到下界，先注意 \(z^k\ge16\)。事实上，两个非零带符号立方
+不可能相加为一，因为相邻正整数立方之差至少为七。若
+\(Q/3^j=1\)，恒等式 \(4Q-S^2=3(x-y)^2\) 将给出
+\(SQ\le2Q^{3/2}\le6\sqrt3<16\)。对每个整除 \(Q/3^j\) 的素数
+\(\ell\)，由于 \(\ell\nmid3S\)，有
+\(v_\ell(Q/3^j)=kv_\ell(z)\ge k\)。由互素性还有 \(\ell\nmid y\)。
+因为 \(\ell\mid x^3+y^3\) 且 \(\ell\nmid S\)，剩余类 \(-x/y\)
+模 \(\ell\) 的阶为三。因此 \(3\mid\ell-1\)，从而 \(\ell\ge7\)。
+于是 \(Q/3^j\ge7^k\)，再由 \(75.08<39\log7\) 得 \(k\le38\)。
+\end{proof}
+
+对引理~\ref{lem:fourier} 中的每个 \(k\ge3\)，我们可以提取
+\(\beta/\rho^j\) 的一个 \(k\) 次根，允许相差一个单位。事实上，
+\(\E\) 关于范数 \(N(u+v\zeta)=u^2-uv+v^2\) 是欧几里得的：把商的
+两个坐标四舍五入所得误差的模平方至多为 \(3/4\)。解 \(N=1\) 得到
+六个单位 \(\pm1,\pm\zeta,\pm\zeta^2\)。\(\beta/\rho^j\) 的每个
+素理想阶都是 \(k\) 的倍数，因此唯一分解给出
+\begin{equation}\label{eq:cube-factors}
+ \frac{\beta}{\rho^j}=\epsilon\alpha^k,\qquad
+ \alpha\in\E,\quad \epsilon\in\E^\times.
+\end{equation}
+\section{三个立方的下降}
+
+Euler 提出下降到一个更小的整数立方三元组
+\cite[第~II~部分，第~XV~章，第~243~条]{EulerAlgebra}。我们使用
+Gauss 模 \(3\) 的同余 \cite[第~389--390~页]{GaussCubes}，
+在 \(k=3\) 时吸收式~\eqref{eq:cube-factors} 中的单位。所得立方根
+在基 \(1,\zeta\) 下的坐标 \(u,v\) 本身将是立方，\(u-v\) 也是。
+
+\begin{lemma}\label{lem:cubic}
+\(\Z\) 中三个非零立方不可能相加为零。
+\end{lemma}
+\begin{proof}
+反之，设存在这样的解，并选取使 \(|xyz|\) 最小者，其中 \(x,y,z\)
+为底数。它们两两互素，因为整除其中两个的素数也整除第三个，
+可以约去。立方模 \(9\) 为 \(0,\pm1\)，故恰有一个底数被 \(3\) 整除。
+重排各项并调整符号，可写成 \(x^3+y^3=z^3\)，其中 \(z>0\) 且
+\(3\mid z\)。
+
+由 \(S=x+y\equiv x^3+y^3\equiv0\pmod3\)，引理~\ref{lem:fourier}
+给出 \(v_3(Q)=1\)。由 \(SQ=z^3\) 得 \(v_3(S)=3v_3(z)-1\ge2\)。
+式~\eqref{eq:cube-factors} 给出
+\(\beta/\rho=\epsilon\alpha^3\)。
+
+六个单位中只有 \(\pm1\) 是立方。为看出 \(\epsilon\) 是其中之一，
+利用 \(9\mid S\) 与 \(3\nmid y\) 得
+\(\beta/\rho=\zeta S/\rho-y\equiv\pm1\pmod{3\E}\)。\(\E\) 中
+每个立方模 \(3\E\) 都化为 \(0\) 或 \(\pm1\)，因为
+\((u+v\zeta)^3\equiv u+v\)。因此
+\(\epsilon\equiv\pm1\pmod{3\E}\)。六个单位中只有 \(\pm1\)
+具有这些剩余，故可将符号吸收进 \(\alpha\)，写成
+\(\beta=\rho\alpha^3\)。
+
+记 \(\alpha=u+v\zeta\)。\(\alpha^3\) 中 \(\zeta\) 的系数为
+\(3uv(u-v)\)。由于 \(\bar\rho=-\rho\)，由迹与范数得到
+\begin{align*}
+ S&=-(\beta+\bar\beta)=-\rho(\alpha^3-\bar\alpha^3)=9uv(u-v),\\
+ z^3&=S\beta\bar\beta=(3N(\alpha))^3uv(u-v).
+\end{align*}
+整数 \(u,v\) 互素，因为公共素因子会整除
+\(\beta=-y+(x-y)\zeta\)，从而同时整除 \(x\) 与 \(y\)。因此
+\(u,v,u-v\) 非零且两两互素。它们的乘积是有理立方，故每个因子中
+素因子的阶都是三的倍数。于是存在带符号整数 \(d,e,f\) 使
+\(u=d^3\)、\(v=e^3\)、\(u-v=f^3\)，从而
+\[
+ d^3-e^3-f^3=0,\qquad |def|=\frac{z}{3N(\alpha)}\le\frac z3<|xyz|,
+\]
+这与最小性矛盾。
+\end{proof}
+\section{根的迹}
+
+对 \(k\ge4\)，引理~\ref{lem:fourier} 中的界 \(k\le38\) 使该方程
+落入 Chen 与 Siksek \cite[定理~2]{ChenSiksek} 的范围。对素数
+\(k=p\ge7\)，我们也可以从因子的界直接论证。\(\beta/\rho^j\)
+在 \(\E\) 中的 \(p\) 次根的模小于 \(232\)。在取迹之前恢复
+\(\rho^j\)，得到 \(S=x+y\) 的一个小因子，我们将证明商是一个
+\(p\) 次幂。当 \(j=1\) 时，\cite[\S6，式~(10)]{ChenSiksek} 中
+出现了相同的提取根步骤（允许相差一个单位），其中线性因子为
+\(x+\zeta y=\zeta^2\beta\)。
+
+\begin{lemma}\label{lem:large}
+对每个素数 \(p\ge7\)，不存在两两互素的非零整数 \(x,y,z\)，
+满足 \(z>0\) 且 \(x^3+y^3=z^p\)。
+\end{lemma}
+\begin{proof}
+设存在这样的解，并使用引理~\ref{lem:fourier} 的记号。由于
+\(p\) 与六互素，取 \(p\) 次幂置换 \(\E\) 的六个单位。吸收
+式~\eqref{eq:cube-factors} 中的单位，写成
+\[
+ \beta=\rho^j\alpha^p,\qquad
+ \alpha=(a+\rho d)/2,\qquad v=\alpha\bar\alpha=(a^2+3d^2)/4
+\]
+其中 \(a,d\) 为同奇偶的整数。由于 \(v^p=Q/3^j\)，引理给出
+\(v\ge7\) 与 \(\gcd(v,6S)=1\)。又 \(SQ=z^p\) 给出
+\(3^jS=(z/v)^p\)，故 \(z/v\) 是正整数。
+
+为分解 \(S=-\Tr_{K/\Q}(\beta)\)，令
+\(\gamma=(-1)^{j+1}\bar\alpha\)。由于 \(\bar\rho=-\rho\) 且
+\(p\) 为奇数，这个符号给出
+\[
+ S=-\rho^j(\alpha^p-\gamma^p)=TB,\qquad
+ B=\sum_{i=0}^{p-1}\alpha^{p-1-i}\gamma^i ,
+\]
+其中
+\[
+ T=-\rho^j(\alpha-\gamma)=-\Tr_{K/\Q}(\rho^j\alpha)
+   =\begin{cases}-a&j=0,\\3d&j=1.\end{cases}
+\]
+由 \(S>0\)，有 \(T\ne0\) 且 \(B=S/T\in\Q\cap\E=\Z\)。
+定理~\ref{thm:eisenstein} 同时用 \(M<2^{55}\) 界定
+\(|S/\rho^j|\) 与 \(|\alpha|^p\)，故
+\begin{equation}\label{eq:trace-size}
+ |S|<3^{j/2}2^{55},\qquad |T|\le 2\cdot3^{j/2}|\alpha|
+ <2\cdot3^{j/2}2^{55/p}<804.
+\end{equation}
+
+我们断言 \(T\) 与 \(B\) 互素。设 \(\ell\) 是整除 \(T\) 的有理
+素数。在 \(\ell\) 上的每个素理想处，若 \(\ell\ne3\) 则 \(\rho\)
+是单位，故 \(\alpha\equiv\gamma\)。若 \(\ell=3\)，则 \(3\mid S\)，
+故 \(j=1\)，且 \(\alpha\equiv\bar\alpha=\gamma\bmod\rho\)。于是
+\(B\equiv p\gamma^{p-1}\) 在这些素理想处成立，且由于
+\(\gamma\bar\gamma=v\) 与 \(S\) 互素，\(\gamma\) 在这些素理想处
+是单位。特别地，若 \(\ell\ne p\)，则 \(\ell\nmid B\)。
+
+事实上 \(p\nmid S\)。否则，由于 \(\rho\) 模 \(p\) 可逆，有
+\(\alpha^p\equiv\gamma^p\pmod{p\E}\)。Frobenius 映射在
+\(\E/p\E\) 上是单射，而由于 \(p\) 非分歧，\(\E/p\E\) 是域的
+乘积。因此 \(h=\alpha-\gamma\in p\E\)，且 \(p\mid T\)。展开得
+\[
+ B=\frac{(\gamma+h)^p-\gamma^p}{h}
+ \equiv p\gamma^{p-1}+\binom p2\gamma^{p-2}h
+ \equiv p\gamma^{p-1}\pmod{p^2\E}.
+\]
+最后一个同余使用了 \(p\mid\binom p2\)。由于 \(\gamma\) 模 \(p\)
+是单位，有 \(v_p(B)=1\)。但 \(3^jS\) 是 \(p\) 次幂，故
+\(p^{p-1}\mid T\)，与式~\eqref{eq:trace-size} 矛盾。
+
+因此 \(\gcd(T,B)=1\)，所以 \(T\) 的每个素因子在 \(T\) 中的阶都
+等于它在 \(S\) 中的全部阶。由于 \(j=1\) 时 \(3\mid T\)，
+\(3^jS=(3^jT)B\) 的因子也互素。因为 \(p\) 为奇数，两个因子都是
+\(\Z\) 中的 \(p\) 次幂。当 \(j=1\) 时，这迫使 \(3^{p-1}\mid T\)。
+界 \(|T|<804\) 只留下
+\[
+ \begin{array}{ccc}
+ p & j & |T|\\ \midrule
+ \ge11 &0&1\\
+ 7 &0&1,\ 128\\
+ 7 &1&729 .
+ \end{array}
+\]
+记 \(B=t^p\)，其中 \(t\in\Z\)。我们将把 \(t\) 的同余与界
+\(|t|^p=|S|/|T|<3^{j/2}2^{55}/|T|\) 结合。首先，\(3\nmid t\)，
+因为 \(3\mid S\) 蕴含 \(3\mid T\)。此外 \(t\) 为奇数：若
+\(2\mid S\)，则在 \(\E/2\E=\F_4\) 中 \(\alpha^p=\gamma^p\)；
+而 \(\F_4^\times\) 的阶为三，故在其中 \(\alpha=\gamma\)，从而
+\(2\mid T\)。
+
+对 \(j=0\)，模 \(p\) 约化给出 \(S\equiv T^p\equiv T\)，而模
+\(\rho\) 有 \(S\equiv T\)，因为 \(p\) 为奇数且
+\(\E/(\rho)=\F_3\)。因此 \(S\equiv T\pmod{3p}\)。由于 \(T\) 与
+\(3p\) 互素，约去 \(T\) 得
+\(1\equiv B=t^p\equiv t\pmod{3p}\)。由 \(t\) 为奇数得
+\(t\equiv1\pmod{6p}\)。当 \(p\ge11\) 时，表格给出 \(j=0\) 且
+\(|T|=1\)，于是 \(|t|<2^{55/11}=32\) 迫使 \(t=1\)。
+
+然而 \(|T|=1\) 对每个所考虑的 \(p\) 都排除 \(t=1\)。事实上，
+\(a=\pm1\)，故 \(w=\alpha/a\in\E\) 满足 \(w+\bar w=1\)、
+\(w\bar w=v\)，且 \(B=w^p+\bar w^p\)。在
+\((w+\bar w)^p\) 中，除可能含有 \(w\) 或 \(\bar w\) 一次幂的
+两项外，所有混合项都被 \(pv^2\) 整除。因此
+\[
+ B\equiv1-pv(w^{p-2}+\bar w^{p-2})\equiv1-pv\pmod{pv^2},
+\]
+其中第二个同余由把 \((w+\bar w)^{p-2}=1\) 模 \(v\) 展开得到。
+由于 \(v>1\)，这就排除了 \(B=1\)。
+
+\medskip\noindent\emph{指数七。}
+展开几何和给出
+\[
+ B=
+ \begin{cases}
+ a^6-7v(a^2-v)^2&j=0,\\
+ a^6-5a^4v+6a^2v^2-v^3&j=1 .
+ \end{cases}
+\]
+由于 \(t\) 与 \(6\) 互素，使用 \(t^7\equiv t\) 模 \(7,8\) 与 \(9\)。
+
+对 \(j=0\)，有 \(3\nmid a\) 且 \(3\mid a^2-v\)，故
+\(B\equiv a^6\equiv1\bmod9\)。结合 \(t\equiv1\bmod42\) 得
+\(t\equiv1\bmod126\)。若 \(|T|=1\)，\(v\) 的奇性给出
+\(B\equiv1\bmod4\)。因此 \(t\equiv1\bmod252\)，而
+\(|t|<2^{55/7}<232\)，迫使取已被排除的值 \(1\)。
+
+若 \(|T|=128\)，则 \(|t|<2^{48/7}<116\)，而
+\(t\equiv1\bmod126\) 再次迫使 \(t=1\)。但
+\(v=64^2+3(d/2)^2\) 为奇数，故 \(d/2\) 为奇数，且
+\(v\equiv3\bmod8\)。因此 \(B\equiv3\bmod8\)，与 \(t=1\) 矛盾。
+
+对 \(j=1\)，\(|T|=729\) 给出 \(|d|=243\)。模 \(7\) 有
+\(B\equiv(\alpha-\bar\alpha)^6=(-3)^3d^6\equiv1\)。模 \(9\) 有
+\(\alpha\equiv\bar\alpha\equiv a/2\)，故由于 \(3\nmid v\)，
+\(B\equiv7(a/2)^6\equiv7\)。因此 \(t\equiv43\bmod126\)。现在
+\(|t|^7<\sqrt3\,2^{55}/729<108^7\)，只留下 \(t=-83\) 或
+\(43\)。
+
+最后把 \(a^2\) 模 \(13\) 的七个平方剩余代入
+\(v=(a^2+3d^2)/4\) 与 \(B\) 的公式：
+\[
+ \begin{array}{crrrrrrr}
+ a^2 &0&1&3&4&9&10&12\\ \midrule
+ B &1&12&1&12&8&3&9
+ \end{array}
+\]
+但 \((-83)^7\equiv5\)、\(43^7\equiv4\)，模 \(13\) 后这两个
+剩余都不出现在 \(B\) 的那一行中。
+\end{proof}
+\section{结论}
+
+\begin{proof}[定理~\ref{thm:beal} 的证明]
+假设没有素数同时整除三个底数。若一个素数整除其中两个，则它也
+整除第三个，所以 \(x^i+y^j-z^k=0\) 是由 \(3\)-满整数构成的
+本原和。若 \(i,j,k\) 中至多一个等于三，则至少有两项是 \(4\)-满的。
+定理~\ref{thm:orders} 给出 \(M<2^{57}\)，与引理~\ref{lem:bounded}
+矛盾。
+
+否则，选取两个立方。若其中一个在右端，则把另一个的底数变号后
+移到右端。必要时交换两边并重新标号，得到 \(x^3+y^3=z^k\)，
+其中 \(x,y,z\) 为两两互素的非零整数，\(z>0\)，且 \(k\ge3\)。
+若 \(k\) 有奇素因子，取其一为 \(d\)；否则 \(k\) 是被四整除的
+二幂，取 \(d=4\)。把 \(z^k\) 换成 \((z^{k/d})^d\) 保持互素性。
+
+当 \(d=3\) 时，引理~\ref{lem:cubic} 给出矛盾；当 \(d\ge7\) 时，
+引理~\ref{lem:large} 给出矛盾。对 \(d=4,5\)，Bruin
+\cite[定理~1 与定理~2，第~170~页]{BruinCubes} 排除了这类两两
+互素的非零整数解，并允许立方底数为任一符号。
+\end{proof}
+
+对费马大定理，把 \(x^n+y^n=z^n\) 中的底数除以其最大公因数。
+引理~\ref{lem:cubic} 排除了 \(n=3\) 时所得的本原解。对 \(n\ge4\)，
+定理~\ref{thm:orders} 对约化后的底数给出 \(z^n<2^{57}\)，而
+引理~\ref{lem:bounded} 排除了这一范围。
